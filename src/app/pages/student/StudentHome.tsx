@@ -52,20 +52,20 @@ export default function StudentHome() {
           <div className="flex-1 p-6 md:p-8 border-b md:border-b-0 md:border-r border-zinc-700">
             <div className="flex items-center gap-3 mb-4">
               <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F97316] opacity-75" />
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-[#F97316]" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C5D83B] opacity-75" />
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-[#C5D83B]" />
               </span>
-              <span className="text-xs font-semibold text-[#F97316] uppercase tracking-wider">LIVE TRACKING</span>
+              <span className="text-xs font-semibold text-[#C5D83B] uppercase tracking-wider">LIVE TRACKING</span>
             </div>
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">알고리즘</h2>
             <p className="text-sm text-zinc-400 flex items-center gap-2 mb-4">
               <Clock className="w-4 h-4" /> 13:00 - 14:30 | 공학관 405
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-zinc-800 text-sm">
-              <ScanFace className="w-4 h-4 text-[#F97316]" />
+              <ScanFace className="w-4 h-4 text-[#C5D83B]" />
               <span className="text-zinc-300">상태:</span>
               {liveStatus === "present" ? (
-                <span className="text-[#F97316] font-semibold">카메라 인식됨</span>
+                <span className="text-[#C5D83B] font-semibold">카메라 인식됨</span>
               ) : (
                 <span className="text-rose-400 font-semibold">자리비움</span>
               )}
@@ -81,7 +81,7 @@ export default function StudentHome() {
                 </span>
               </div>
               <span className={`text-4xl font-bold ${
-                liveRetention >= 90 ? "text-[#F97316]" : liveRetention >= 75 ? "text-amber-400" : "text-rose-400"
+                liveRetention >= 90 ? "text-[#C5D83B]" : liveRetention >= 75 ? "text-amber-400" : "text-rose-400"
               }`}>
                 {liveRetention}%
               </span>
@@ -89,7 +89,7 @@ export default function StudentHome() {
             <div className="w-full bg-zinc-700 rounded-full h-3 overflow-hidden">
               <div
                 className={`h-full rounded-full transition-all duration-700 ${
-                  liveRetention >= 90 ? "bg-[#F97316]" : liveRetention >= 75 ? "bg-amber-400" : "bg-rose-400"
+                  liveRetention >= 90 ? "bg-[#C5D83B]" : liveRetention >= 75 ? "bg-amber-400" : "bg-rose-400"
                 }`}
                 style={{ width: `${liveRetention}%` }}
               />
@@ -104,7 +104,7 @@ export default function StudentHome() {
         <div className="bg-white rounded-xl border border-zinc-200 p-5">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm text-zinc-400">출석</span>
-            <CheckCircle className="w-4 h-4 text-[#F97316]" />
+            <CheckCircle className="w-4 h-4 text-[#C5D83B]" />
           </div>
           <span className="text-3xl font-bold text-zinc-900">{stats.attendance}<span className="text-base font-medium text-zinc-400 ml-1">회</span></span>
         </div>
@@ -125,11 +125,11 @@ export default function StudentHome() {
         <div className="bg-zinc-900 rounded-xl p-5">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm text-zinc-400">출석률</span>
-            <Calendar className="w-4 h-4 text-[#F97316]" />
+            <Calendar className="w-4 h-4 text-[#C5D83B]" />
           </div>
           <span className="text-3xl font-bold text-white">{stats.attendanceRate}%</span>
           <div className="w-full bg-zinc-700 rounded-full h-1.5 mt-2">
-            <div className="h-full rounded-full bg-[#F97316]" style={{ width: `${stats.attendanceRate}%` }} />
+            <div className="h-full rounded-full bg-[#C5D83B]" style={{ width: `${stats.attendanceRate}%` }} />
           </div>
         </div>
       </section>
@@ -150,7 +150,7 @@ export default function StudentHome() {
               <p className="text-sm text-zinc-400 mb-4">{course.professor}</p>
               <div className="w-full bg-zinc-100 rounded-full h-2 mb-2">
                 <div
-                  className="h-full rounded-full bg-[#F97316]"
+                  className="h-full rounded-full bg-[#C5D83B]"
                   style={{ width: `${(course.progress / course.total) * 100}%` }}
                 />
               </div>
@@ -198,7 +198,7 @@ export default function StudentHome() {
                           <div
                             className={`rounded-lg p-3 h-full ${
                               isAttended
-                                ? "bg-[#F97316]/20 border-l-3 border-[#F97316]"
+                                ? "bg-[#C5D83B]/20 border-l-3 border-[#C5D83B]"
                                 : "bg-rose-50 border-l-3 border-rose-300"
                             }`}
                           >

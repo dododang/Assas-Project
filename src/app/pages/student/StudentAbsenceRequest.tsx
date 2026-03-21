@@ -63,7 +63,7 @@ export default function StudentAbsenceRequest() {
     switch (status) {
       case "승인":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F97316]/10 text-[#9A3412]">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#C5D83B]/10 text-[#5a6b10]">
             <CheckCircle strokeWidth={1.5} className="w-3 h-3" /> 승인
           </span>
         );
@@ -90,8 +90,8 @@ export default function StudentAbsenceRequest() {
       {/* Header */}
       <div>
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-[#F97316]/10">
-            <FileText strokeWidth={1.5} className="w-6 h-6 text-[#9A3412]" />
+          <div className="p-2.5 rounded-xl bg-[#C5D83B]/10">
+            <FileText strokeWidth={1.5} className="w-6 h-6 text-[#5a6b10]" />
           </div>
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-zinc-900">공결 신청서</h1>
@@ -122,7 +122,7 @@ export default function StudentAbsenceRequest() {
                 <select
                   value={selectedCourse}
                   onChange={(e) => setSelectedCourse(e.target.value)}
-                  className="w-full appearance-none cursor-pointer rounded-xl border border-zinc-200 bg-white p-3 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] transition-all"
+                  className="w-full appearance-none cursor-pointer rounded-xl border border-zinc-200 bg-white p-3 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
                   required
                 >
                   <option value="" disabled>강의를 선택하세요</option>
@@ -144,7 +144,7 @@ export default function StudentAbsenceRequest() {
                 type="date"
                 value={absenceDate}
                 onChange={(e) => setAbsenceDate(e.target.value)}
-                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] transition-all placeholder:text-zinc-300"
+                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all placeholder:text-zinc-300"
                 required
               />
             </div>
@@ -158,7 +158,7 @@ export default function StudentAbsenceRequest() {
                 onChange={(e) => setReason(e.target.value)}
                 rows={4}
                 placeholder="결석 사유를 상세히 입력하세요..."
-                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] transition-all resize-none placeholder:text-zinc-300"
+                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all resize-none placeholder:text-zinc-300"
                 required
               />
             </div>
@@ -177,12 +177,12 @@ export default function StudentAbsenceRequest() {
                 />
 
                 {file ? (
-                  <div className="flex items-center justify-between rounded-xl border border-[#F97316] bg-[#F97316]/10 p-3 text-sm">
-                    <span className="truncate flex-1 text-[#9A3412] font-medium">{file.name}</span>
+                  <div className="flex items-center justify-between rounded-xl border border-[#C5D83B] bg-[#C5D83B]/10 p-3 text-sm">
+                    <span className="truncate flex-1 text-[#5a6b10] font-medium">{file.name}</span>
                     <button
                       type="button"
                       onClick={() => setFile(null)}
-                      className="p-1 rounded-lg hover:bg-[#F97316]/20 text-[#9A3412] transition-colors ml-2"
+                      className="p-1 rounded-lg hover:bg-[#C5D83B]/20 text-[#5a6b10] transition-colors ml-2"
                     >
                       <X strokeWidth={1.5} className="w-4 h-4" />
                     </button>
@@ -191,7 +191,7 @@ export default function StudentAbsenceRequest() {
                   <button
                     type="button"
                     onClick={() => document.getElementById("file-upload")?.click()}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-zinc-200 p-6 text-sm text-zinc-400 hover:border-[#F97316] hover:text-[#9A3412] hover:bg-[#F97316]/10/50 transition-all"
+                    className="w-full flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-zinc-200 p-6 text-sm text-zinc-400 hover:border-[#C5D83B] hover:text-[#5a6b10] hover:bg-[#C5D83B]/10/50 transition-all"
                   >
                     <Upload strokeWidth={1.5} className="w-5 h-5" />
                     파일 첨부하기
@@ -206,7 +206,7 @@ export default function StudentAbsenceRequest() {
 
             <button
               type="submit"
-              className="w-full bg-[#F97316] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#EA580C] transition-colors flex items-center justify-center gap-2 mt-2"
+              className="w-full bg-[#C5D83B] text-zinc-900 text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#b8cb30] transition-colors flex items-center justify-center gap-2 mt-2"
             >
               제출하기 <ArrowRight strokeWidth={1.5} className="w-4 h-4" />
             </button>
@@ -228,15 +228,15 @@ export default function StudentAbsenceRequest() {
             </h3>
             <ul className="space-y-2 text-sm text-zinc-500">
               <li className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F97316] mt-1.5 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C5D83B] mt-1.5 shrink-0" />
                 결석일로부터 <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-xs font-medium">7일 이내</span>에 신청 필수
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F97316] mt-1.5 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C5D83B] mt-1.5 shrink-0" />
                 증빙 서류 제출 시 승인 확률 상승
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F97316] mt-1.5 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C5D83B] mt-1.5 shrink-0" />
                 거절 시 사유 확인 후 재신청 가능
               </li>
             </ul>

@@ -43,7 +43,7 @@ export default function ProfessorAbsenceManagement() {
     switch (status) {
       case "승인":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F97316]/10 text-[#9A3412]">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#C5D83B]/10 text-[#5a6b10]">
             <CheckCircle className="w-3 h-3" strokeWidth={1.5} /> 승인
           </span>
         );
@@ -87,8 +87,8 @@ export default function ProfessorAbsenceManagement() {
             <p className="text-sm text-zinc-400 font-medium">전체 승인됨</p>
             <h3 className="text-3xl font-bold text-zinc-900 mt-1">{requests.filter(r => r.status === "승인").length}</h3>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-[#F97316]/10 flex items-center justify-center">
-            <CheckCircle className="w-5 h-5 text-[#9A3412]" strokeWidth={1.5} />
+          <div className="w-10 h-10 rounded-xl bg-[#C5D83B]/10 flex items-center justify-center">
+            <CheckCircle className="w-5 h-5 text-[#5a6b10]" strokeWidth={1.5} />
           </div>
         </div>
         <div className="bg-white rounded-xl border border-zinc-200  p-5 flex items-center justify-between">
@@ -112,7 +112,7 @@ export default function ProfessorAbsenceManagement() {
               onClick={() => setActiveTab("pending")}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
                 activeTab === "pending"
-                  ? "bg-[#F97316] text-white"
+                  ? "bg-[#C5D83B] text-zinc-900"
                   : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200"
               }`}
             >
@@ -122,7 +122,7 @@ export default function ProfessorAbsenceManagement() {
               onClick={() => setActiveTab("processed")}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
                 activeTab === "processed"
-                  ? "bg-[#F97316] text-white"
+                  ? "bg-[#C5D83B] text-zinc-900"
                   : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200"
               }`}
             >
@@ -137,7 +137,7 @@ export default function ProfessorAbsenceManagement() {
               placeholder="학생명, 학번, 과목명 검색..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border border-zinc-200 bg-white p-3 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] placeholder:text-zinc-400"
+              className="w-full rounded-xl border border-zinc-200 bg-white p-3 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] placeholder:text-zinc-400"
             />
           </div>
         </div>
@@ -176,7 +176,7 @@ export default function ProfessorAbsenceManagement() {
 
                     <button
                       onClick={() => setSelectedRequest(request)}
-                      className="w-full py-2.5 bg-[#F97316] text-white text-sm font-medium rounded-xl hover:bg-[#EA580C] transition-colors flex items-center justify-center gap-2"
+                      className="w-full py-2.5 bg-[#C5D83B] text-zinc-900 text-sm font-medium rounded-xl hover:bg-[#b8cb30] transition-colors flex items-center justify-center gap-2"
                     >
                       <FileText className="w-4 h-4" strokeWidth={1.5} /> 상세 검토하기
                     </button>
@@ -282,12 +282,12 @@ export default function ProfessorAbsenceManagement() {
                 </div>
 
                 {selectedRequest.hasDocument ? (
-                  <div className="flex items-center gap-3 p-4 bg-[#F97316]/10 rounded-xl border border-[#F97316]/30">
-                    <div className="w-8 h-8 bg-[#F97316]/20 rounded-lg flex items-center justify-center">
-                      <Download className="w-4 h-4 text-[#9A3412]" strokeWidth={1.5} />
+                  <div className="flex items-center gap-3 p-4 bg-[#C5D83B]/10 rounded-xl border border-[#C5D83B]/30">
+                    <div className="w-8 h-8 bg-[#C5D83B]/20 rounded-lg flex items-center justify-center">
+                      <Download className="w-4 h-4 text-[#5a6b10]" strokeWidth={1.5} />
                     </div>
-                    <span className="text-sm font-medium text-[#9A3412] flex-1">증빙서류_첨부됨.pdf</span>
-                    <button className="text-sm font-medium text-[#9A3412] bg-[#F97316]/20 hover:bg-[#F97316]/30 px-3 py-1.5 rounded-lg transition-colors">
+                    <span className="text-sm font-medium text-[#5a6b10] flex-1">증빙서류_첨부됨.pdf</span>
+                    <button className="text-sm font-medium text-[#5a6b10] bg-[#C5D83B]/20 hover:bg-[#C5D83B]/30 px-3 py-1.5 rounded-lg transition-colors">
                       다운로드
                     </button>
                   </div>
@@ -306,7 +306,7 @@ export default function ProfessorAbsenceManagement() {
                     value={rejectReason}
                     onChange={(e) => setRejectReason(e.target.value)}
                     rows={2}
-                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] resize-none placeholder:text-zinc-400"
+                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] resize-none placeholder:text-zinc-400"
                     placeholder="반려 사유를 구체적으로 입력하세요..."
                   />
                 </div>
@@ -320,7 +320,7 @@ export default function ProfessorAbsenceManagement() {
                   </button>
                   <button
                     onClick={() => handleApprove(selectedRequest.id)}
-                    className="flex-1 py-2.5 bg-[#F97316] text-white text-sm font-medium rounded-xl hover:bg-[#EA580C] transition-colors flex items-center justify-center gap-2"
+                    className="flex-1 py-2.5 bg-[#C5D83B] text-zinc-900 text-sm font-medium rounded-xl hover:bg-[#b8cb30] transition-colors flex items-center justify-center gap-2"
                   >
                     <CheckCircle className="w-4 h-4" strokeWidth={1.5} /> 승인하기
                   </button>

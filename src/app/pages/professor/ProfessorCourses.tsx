@@ -30,7 +30,7 @@ const noticesData = [
 ];
 
 const statusColors = {
-  "출석": "bg-[#F97316]/20 text-[#9A3412]",
+  "출석": "bg-[#C5D83B]/20 text-[#5a6b10]",
   "지각": "bg-amber-100 text-amber-700",
   "결석": "bg-rose-100 text-rose-700",
 };
@@ -117,7 +117,7 @@ export default function ProfessorCourses() {
                 }`}
               >
                 {tab.label}
-                {activeTab === tab.key && <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#F97316]" />}
+                {activeTab === tab.key && <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C5D83B]" />}
               </button>
             ))}
             {activeTab === "notices" && (
@@ -139,7 +139,7 @@ export default function ProfessorCourses() {
               <div className="grid grid-cols-4 gap-4 p-6">
                 {[
                   { label: "총원", value: "42", color: "border-zinc-300" },
-                  { label: "출석", value: "38", color: "border-[#F97316]" },
+                  { label: "출석", value: "38", color: "border-[#C5D83B]" },
                   { label: "지각", value: "2", color: "border-blue-400" },
                   { label: "결석", value: "2", color: "border-rose-400" },
                 ].map((stat) => (
@@ -173,7 +173,7 @@ export default function ProfessorCourses() {
                         </td>
                         <td className="px-4 py-3 text-center">
                           <div className="flex items-center justify-center gap-1.5">
-                            <button className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${student.status === "출석" ? "bg-[#F97316] text-white" : "bg-zinc-100 text-zinc-400 hover:bg-zinc-200"}`}>✓</button>
+                            <button className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${student.status === "출석" ? "bg-[#C5D83B] text-white" : "bg-zinc-100 text-zinc-400 hover:bg-zinc-200"}`}>✓</button>
                             <button className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${student.status === "지각" ? "bg-amber-400 text-white" : "bg-zinc-100 text-zinc-400 hover:bg-zinc-200"}`}>⏰</button>
                             <button className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${student.status === "결석" ? "bg-rose-500 text-white" : "bg-zinc-100 text-zinc-400 hover:bg-zinc-200"}`}>✕</button>
                           </div>
@@ -257,9 +257,9 @@ export default function ProfessorCourses() {
 
                       {/* Answer display */}
                       {q.answer ? (
-                        <div className="p-4 bg-[#F97316]/10 rounded-lg border border-[#F97316]/20">
+                        <div className="p-4 bg-[#C5D83B]/10 rounded-lg border border-[#C5D83B]/20">
                           <div className="flex items-center justify-between mb-2">
-                            <span className="text-[10px] font-semibold text-[#9A3412] bg-[#F97316]/30 px-2 py-0.5 rounded">내 답변</span>
+                            <span className="text-[10px] font-semibold text-[#5a6b10] bg-[#C5D83B]/30 px-2 py-0.5 rounded">내 답변</span>
                             <div className="flex gap-1">
                               <button className="text-xs text-zinc-400 hover:text-zinc-600 px-2 py-1 rounded hover:bg-zinc-100">수정</button>
                               <button className="text-xs text-zinc-400 hover:text-rose-500 px-2 py-1 rounded hover:bg-zinc-100">삭제</button>
@@ -280,7 +280,7 @@ export default function ProfessorCourses() {
                                   value={answerText}
                                   onChange={(e) => setAnswerText(e.target.value)}
                                   rows={3}
-                                  className="w-full rounded-lg border border-zinc-200 p-3 text-sm resize-none placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                                  className="w-full rounded-lg border border-zinc-200 p-3 text-sm resize-none placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B]"
                                 />
                               </div>
                               <div className="flex gap-2 justify-end">
@@ -336,7 +336,7 @@ export default function ProfessorCourses() {
               <div className="p-6 space-y-4">
                 <div>
                   <label className="text-sm font-medium text-zinc-700 mb-2 block">제목</label>
-                  <input placeholder="공지사항 제목" className="w-full rounded-lg border border-zinc-200 p-3 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]" />
+                  <input placeholder="공지사항 제목" className="w-full rounded-lg border border-zinc-200 p-3 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B]" />
                 </div>
                 <div>
                   <label className="text-sm font-medium text-zinc-700 mb-2 block">내용</label>
@@ -400,7 +400,7 @@ export default function ProfessorCourses() {
           <select
             value={semester}
             onChange={(e) => setSemester(e.target.value)}
-            className="appearance-none cursor-pointer rounded-lg border border-zinc-200 bg-white px-4 py-2.5 pr-9 text-sm font-medium text-zinc-700 focus:outline-none focus:ring-2 focus:ring-[#F97316]/30"
+            className="appearance-none cursor-pointer rounded-lg border border-zinc-200 bg-white px-4 py-2.5 pr-9 text-sm font-medium text-zinc-700 focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30"
           >
             <option>2026학년도 1학기</option>
             <option>2025학년도 2학기</option>
@@ -423,7 +423,7 @@ export default function ProfessorCourses() {
             </div>
             <button
               onClick={() => handleEnterCourse(course)}
-              className="flex items-center gap-2 bg-[#F97316] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#EA580C] transition-colors shrink-0"
+              className="flex items-center gap-2 bg-[#C5D83B] text-zinc-900 text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#b8cb30] transition-colors shrink-0"
             >
               강의실 입장 <ArrowRight className="w-4 h-4" />
             </button>

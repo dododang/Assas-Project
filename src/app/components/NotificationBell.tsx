@@ -143,8 +143,8 @@ export function NotificationBell({ role }: NotificationBellProps) {
         );
       case "success":
         return (
-          <div className="w-8 h-8 rounded-lg bg-[#F97316]/10 flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-4 h-4 text-[#9A3412]" strokeWidth={1.5} />
+          <div className="w-8 h-8 rounded-lg bg-[#C5D83B]/10 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-4 h-4 text-[#5a6b10]" strokeWidth={1.5} />
           </div>
         );
     }
@@ -225,7 +225,7 @@ export function NotificationBell({ role }: NotificationBellProps) {
                           </p>
                         </div>
                         {!notification.isRead && (
-                          <div className="w-2 h-2 rounded-full bg-[#F97316] self-center shrink-0" />
+                          <div className="w-2 h-2 rounded-full bg-[#C5D83B] self-center shrink-0" />
                         )}
                       </div>
                     </div>
@@ -237,7 +237,7 @@ export function NotificationBell({ role }: NotificationBellProps) {
             {/* Footer */}
             <button
               onClick={viewAll}
-              className="w-full px-5 py-3 border-t border-zinc-100 text-sm font-medium text-[#9A3412] hover:bg-[#F97316]/10/50 transition-colors flex items-center justify-center gap-1.5 group"
+              className="w-full px-5 py-3 border-t border-zinc-100 text-sm font-medium text-[#5a6b10] hover:bg-[#C5D83B]/10/50 transition-colors flex items-center justify-center gap-1.5 group"
             >
               전체 알림 보기
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" strokeWidth={1.5} />

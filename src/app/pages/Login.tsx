@@ -71,7 +71,7 @@ export default function Login() {
                   placeholder="학번 또는 사번을 입력해주세요."
                   value={loginId}
                   onChange={(e) => setLoginId(e.target.value)}
-                  className="w-full border border-zinc-300 rounded-xl py-3.5 pl-12 pr-4 text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] transition-all"
+                  className="w-full border border-zinc-300 rounded-xl py-3.5 pl-12 pr-4 text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
                   required
                 />
               </div>
@@ -89,7 +89,7 @@ export default function Login() {
                   placeholder="비밀번호를 입력하세요"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full border border-zinc-300 rounded-xl py-3.5 pl-12 pr-12 text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] transition-all"
+                  className="w-full border border-zinc-300 rounded-xl py-3.5 pl-12 pr-12 text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
                   required
                 />
                 <button
@@ -143,7 +143,7 @@ export default function Login() {
               type="submit"
               disabled={loading}
               whileTap={{ scale: 0.98 }}
-              className="w-full py-4 rounded-xl font-semibold text-zinc-900 text-[15px] bg-[#F97316] hover:bg-[#EA580C] disabled:opacity-50 transition-all duration-200 flex items-center justify-center gap-2"
+              className="w-full py-4 rounded-xl font-semibold text-zinc-900 text-[15px] bg-[#C5D83B] hover:bg-[#b8cb30] disabled:opacity-50 transition-all duration-200 flex items-center justify-center gap-2"
             >
               {loading ? (
                 <motion.div
@@ -164,13 +164,13 @@ export default function Login() {
           <div className="flex items-center justify-center gap-6 mt-8">
             <button
               onClick={() => navigate("/signup")}
-              className="text-sm font-medium text-[#F97316] hover:text-[#EA580C] underline underline-offset-2 transition-colors"
+              className="text-sm font-medium text-[#C5D83B] hover:text-[#a8ba2a] underline underline-offset-2 transition-colors"
             >
               회원가입
             </button>
             <button
               onClick={() => navigate("/password-reset")}
-              className="text-sm font-medium text-[#F97316] hover:text-[#EA580C] underline underline-offset-2 transition-colors"
+              className="text-sm font-medium text-[#C5D83B] hover:text-[#a8ba2a] underline underline-offset-2 transition-colors"
             >
               비밀번호 찾기
             </button>

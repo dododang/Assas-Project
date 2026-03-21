@@ -56,7 +56,7 @@ export default function TopNav({ role, navItems, userName, userDepartment }: Top
                     {isActive(item.href) && (
                       <motion.div
                         layoutId={`${role}-nav-indicator`}
-                        className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#F97316]"
+                        className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#C5D83B]"
                         transition={{ type: "spring", stiffness: 300, damping: 30 }}
                       />
                     )}
@@ -69,7 +69,7 @@ export default function TopNav({ role, navItems, userName, userDepartment }: Top
             <div className="hidden md:flex items-center gap-4">
               <button
                 onClick={handleLogout}
-                className="flex items-center gap-1.5 text-sm text-[#F97316] hover:text-[#EA580C] font-medium transition-colors"
+                className="flex items-center gap-1.5 text-sm text-[#C5D83B] hover:text-[#a8ba2a] font-medium transition-colors"
               >
                 <LogOut className="w-4 h-4" strokeWidth={1.5} />
                 <span>로그아웃</span>
@@ -146,7 +146,7 @@ export default function TopNav({ role, navItems, userName, userDepartment }: Top
                     </div>
                     <button
                       onClick={handleLogout}
-                      className="text-sm text-[#F97316] hover:text-[#EA580C] font-medium"
+                      className="text-sm text-[#C5D83B] hover:text-[#a8ba2a] font-medium"
                     >
                       로그아웃
                     </button>

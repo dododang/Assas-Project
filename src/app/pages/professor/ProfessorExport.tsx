@@ -103,7 +103,7 @@ export default function ProfessorExport() {
                 <select
                   value={selectedCourse}
                   onChange={(e) => setSelectedCourse(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] appearance-none cursor-pointer"
+                  className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] appearance-none cursor-pointer"
                 >
                   {courses.map((course) => (
                     <option key={course.id} value={course.name}>
@@ -121,7 +121,7 @@ export default function ProfessorExport() {
                       type="checkbox"
                       checked={includeDetails}
                       onChange={(e) => setIncludeDetails(e.target.checked)}
-                      className="w-4 h-4 rounded border-zinc-300 text-[#9A3412] focus:ring-[#F97316]/30"
+                      className="w-4 h-4 rounded border-zinc-300 text-[#5a6b10] focus:ring-[#C5D83B]/30"
                     />
                     <span className="font-medium">상세 출결 데이터</span>
                   </label>
@@ -131,7 +131,7 @@ export default function ProfessorExport() {
                       type="checkbox"
                       checked={includeStats}
                       onChange={(e) => setIncludeStats(e.target.checked)}
-                      className="w-4 h-4 rounded border-zinc-300 text-[#9A3412] focus:ring-[#F97316]/30"
+                      className="w-4 h-4 rounded border-zinc-300 text-[#5a6b10] focus:ring-[#C5D83B]/30"
                     />
                     <span className="font-medium">통계 요약</span>
                   </label>
@@ -141,7 +141,7 @@ export default function ProfessorExport() {
 
             <button
               onClick={exportToExcel}
-              className="mt-6 w-full bg-[#F97316] text-white text-sm font-medium px-5 py-3 rounded-xl hover:bg-[#EA580C] transition-colors flex items-center justify-center gap-2"
+              className="mt-6 w-full bg-[#C5D83B] text-zinc-900 text-sm font-medium px-5 py-3 rounded-xl hover:bg-[#b8cb30] transition-colors flex items-center justify-center gap-2"
             >
               <Download className="w-4 h-4" strokeWidth={1.5} /> 엑셀로 내보내기
             </button>
@@ -155,15 +155,15 @@ export default function ProfessorExport() {
               <h2 className="text-sm font-semibold text-zinc-900">미리보기</h2>
             </div>
             <div className="p-6 space-y-4">
-              <div className="p-4 bg-[#F97316]/10 rounded-xl border border-[#F97316]/30">
-                <h3 className="text-sm font-semibold text-[#9A3412] mb-3 flex items-center gap-2">
-                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#F97316]/30 text-[#9A3412] text-xs font-semibold">1</span>
+              <div className="p-4 bg-[#C5D83B]/10 rounded-xl border border-[#C5D83B]/30">
+                <h3 className="text-sm font-semibold text-[#5a6b10] mb-3 flex items-center gap-2">
+                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#C5D83B]/30 text-[#5a6b10] text-xs font-semibold">1</span>
                   출결 데이터 시트
                 </h3>
-                <ul className="text-sm text-[#9A3412] space-y-1.5">
-                  <li className="flex items-center gap-2"><span className="w-1 h-1 bg-[#F97316] rounded-full" /> 학번, 이름</li>
-                  <li className="flex items-center gap-2"><span className="w-1 h-1 bg-[#F97316] rounded-full" /> 출석, 지각, 결석, 공결 횟수</li>
-                  <li className="flex items-center gap-2"><span className="w-1 h-1 bg-[#F97316] rounded-full" /> 출석률 및 성적 등급</li>
+                <ul className="text-sm text-[#5a6b10] space-y-1.5">
+                  <li className="flex items-center gap-2"><span className="w-1 h-1 bg-[#C5D83B] rounded-full" /> 학번, 이름</li>
+                  <li className="flex items-center gap-2"><span className="w-1 h-1 bg-[#C5D83B] rounded-full" /> 출석, 지각, 결석, 공결 횟수</li>
+                  <li className="flex items-center gap-2"><span className="w-1 h-1 bg-[#C5D83B] rounded-full" /> 출석률 및 성적 등급</li>
                 </ul>
               </div>
 
@@ -225,7 +225,7 @@ export default function ProfessorExport() {
                   <td className="px-6 py-4 text-sm text-zinc-800">{student.studentId}</td>
                   <td className="px-6 py-4 text-sm text-zinc-800 font-semibold">{student.name}</td>
                   <td className="px-6 py-4 text-sm text-center">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F97316]/10 text-[#9A3412]">{student.attendance}</span>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#C5D83B]/10 text-[#5a6b10]">{student.attendance}</span>
                   </td>
                   <td className="px-6 py-4 text-sm text-center">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 text-amber-700">{student.late}</span>
@@ -255,7 +255,7 @@ export default function ProfessorExport() {
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700">{student.grade}</span>
               </div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-medium bg-[#F97316]/10 text-[#9A3412]">출석 {student.attendance}</span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-medium bg-[#C5D83B]/10 text-[#5a6b10]">출석 {student.attendance}</span>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-medium bg-amber-50 text-amber-700">지각 {student.late}</span>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-medium bg-rose-50 text-rose-700">결석 {student.absent}</span>
               </div>
@@ -273,19 +273,19 @@ export default function ProfessorExport() {
         <h2 className="text-sm font-semibold text-zinc-900 mb-4">내보내기 안내</h2>
         <div className="space-y-3 text-sm text-zinc-600">
           <p className="flex items-start gap-3">
-            <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#F97316]/10 text-[#9A3412] text-xs font-semibold shrink-0 mt-0.5">1</span>
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#C5D83B]/10 text-[#5a6b10] text-xs font-semibold shrink-0 mt-0.5">1</span>
             엑셀 파일은 성적 입력 시스템에 바로 업로드할 수 있는 형식입니다.
           </p>
           <p className="flex items-start gap-3">
-            <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#F97316]/10 text-[#9A3412] text-xs font-semibold shrink-0 mt-0.5">2</span>
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#C5D83B]/10 text-[#5a6b10] text-xs font-semibold shrink-0 mt-0.5">2</span>
             출석률은 (출석 + 공결) / (출석 + 지각 + 결석 + 공결) x 100으로 계산됩니다.
           </p>
           <p className="flex items-start gap-3">
-            <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#F97316]/10 text-[#9A3412] text-xs font-semibold shrink-0 mt-0.5">3</span>
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#C5D83B]/10 text-[#5a6b10] text-xs font-semibold shrink-0 mt-0.5">3</span>
             성적 등급은 학교 기준에 따라 자동으로 산정됩니다.
           </p>
           <p className="flex items-start gap-3">
-            <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#F97316]/10 text-[#9A3412] text-xs font-semibold shrink-0 mt-0.5">4</span>
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#C5D83B]/10 text-[#5a6b10] text-xs font-semibold shrink-0 mt-0.5">4</span>
             데이터는 강의 종료 시점까지의 최종 출결 정보를 포함합니다.
           </p>
         </div>

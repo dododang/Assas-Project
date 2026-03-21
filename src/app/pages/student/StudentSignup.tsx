@@ -40,7 +40,7 @@ function FaceGuideFront() {
         <path d="M10,50 Q28,52 38,62" stroke="#a1a1aa" strokeWidth="1" strokeDasharray="3 2" fill="none" opacity="0.4" />
       </g>
       {/* Center crosshair */}
-      <circle cx="60" cy="58" r="2" fill="#F97316" opacity="0.25" />
+      <circle cx="60" cy="58" r="2" fill="#C5D83B" opacity="0.25" />
     </svg>
   );
 }
@@ -82,8 +82,8 @@ function FaceGuideLeft() {
       </g>
       {/* Direction arrow — head faces left */}
       <g transform="translate(14, 58)" opacity="0.5">
-        <path d="M0,0 L8,-4 L8,4 Z" fill="#F97316" />
-        <line x1="8" y1="0" x2="20" y2="0" stroke="#F97316" strokeWidth="1.5" />
+        <path d="M0,0 L8,-4 L8,4 Z" fill="#C5D83B" />
+        <line x1="8" y1="0" x2="20" y2="0" stroke="#C5D83B" strokeWidth="1.5" />
       </g>
     </svg>
   );
@@ -126,8 +126,8 @@ function FaceGuideRight() {
       </g>
       {/* Direction arrow — head faces right */}
       <g transform="translate(86, 58)" opacity="0.5">
-        <path d="M20,0 L12,-4 L12,4 Z" fill="#F97316" />
-        <line x1="0" y1="0" x2="12" y2="0" stroke="#F97316" strokeWidth="1.5" />
+        <path d="M20,0 L12,-4 L12,4 Z" fill="#C5D83B" />
+        <line x1="0" y1="0" x2="12" y2="0" stroke="#C5D83B" strokeWidth="1.5" />
       </g>
     </svg>
   );
@@ -360,7 +360,7 @@ export default function StudentSignup() {
 
   const uploadedCount = [photos.front, photos.left, photos.right].filter(Boolean).length;
 
-  const inputClass = "w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] transition-all placeholder:text-zinc-300";
+  const inputClass = "w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all placeholder:text-zinc-300";
   const inputErrorClass = "w-full rounded-xl border border-rose-300 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-rose-200 focus:border-rose-300 transition-all placeholder:text-zinc-300";
 
   const photoSlots: { type: "front" | "left" | "right"; label: string; desc: string }[] = [
@@ -381,7 +381,7 @@ export default function StudentSignup() {
           transition={spring}
           className="flex items-center justify-between mb-5"
         >
-          <span className="text-xs font-medium text-zinc-900 bg-[#F97316] px-3 py-1 rounded-full">
+          <span className="text-xs font-medium text-zinc-900 bg-[#C5D83B] px-3 py-1 rounded-full">
             학생 회원가입
           </span>
           <div className="flex items-center gap-2">
@@ -390,9 +390,9 @@ export default function StudentSignup() {
                 key={s}
                 className={`flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full transition-colors ${
                   step === s
-                    ? "bg-[#F97316] text-white"
+                    ? "bg-[#C5D83B] text-zinc-900"
                     : step > s
-                    ? "bg-[#F97316]/20 text-[#9A3412]"
+                    ? "bg-[#C5D83B]/20 text-[#5a6b10]"
                     : "bg-zinc-100 text-zinc-400"
                 }`}
               >
@@ -411,12 +411,12 @@ export default function StudentSignup() {
           <div className="bg-white rounded-xl border border-zinc-200 shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06)] overflow-hidden">
 
             {/* Header */}
-            <div className="bg-[#F97316] px-8 py-6 relative overflow-hidden">
+            <div className="bg-[#C5D83B] px-8 py-6 relative overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none" />
               <h2 className="text-2xl font-bold tracking-tight text-white relative z-10">
                 {step === 1 ? "기본 정보 입력" : "얼굴 사진 등록"}
               </h2>
-              <p className="text-[#F97316]/60 text-sm mt-1 relative z-10">
+              <p className="text-[#C5D83B]/60 text-sm mt-1 relative z-10">
                 {step === 1 ? "개인 정보를 입력해 주세요." : "얼굴 인식을 위한 사진 파일을 등록해 주세요."}
               </p>
             </div>
@@ -509,8 +509,8 @@ export default function StudentSignup() {
                           disabled={loading || isEmailVerified}
                           className={`text-sm font-medium px-5 py-2.5 rounded-xl transition-all disabled:opacity-50 whitespace-nowrap ${
                             isEmailVerified
-                              ? "bg-[#F97316]/10 text-[#9A3412] border border-[#F97316]"
-                              : "bg-[#F97316] text-white hover:bg-[#EA580C]"
+                              ? "bg-[#C5D83B]/10 text-[#5a6b10] border border-[#C5D83B]"
+                              : "bg-[#C5D83B] text-zinc-900 hover:bg-[#b8cb30]"
                           }`}
                         >
                           {isEmailVerified ? (
@@ -526,11 +526,11 @@ export default function StudentSignup() {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         transition={spring}
-                        className="bg-[#F97316]/10 border border-[#F97316] rounded-xl p-4"
+                        className="bg-[#C5D83B]/10 border border-[#C5D83B] rounded-xl p-4"
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <label className="text-xs font-medium text-[#9A3412]">인증번호 입력</label>
-                          <span className={`text-xs font-mono font-semibold ${expired ? "text-rose-500" : timeLeft <= 30 ? "text-amber-500" : "text-[#9A3412]"}`}>
+                          <label className="text-xs font-medium text-[#5a6b10]">인증번호 입력</label>
+                          <span className={`text-xs font-mono font-semibold ${expired ? "text-rose-500" : timeLeft <= 30 ? "text-amber-500" : "text-[#5a6b10]"}`}>
                             {expired ? "만료됨" : formatTime(timeLeft)}
                           </span>
                         </div>
@@ -542,14 +542,14 @@ export default function StudentSignup() {
                               onChange={(e) => setVerificationCode(e.target.value)}
                               maxLength={6}
                               disabled={expired}
-                              className="w-full rounded-xl border border-[#F97316] bg-white p-3 text-sm text-center tracking-[0.3em] font-medium focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] transition-all placeholder:text-zinc-300 disabled:opacity-50"
+                              className="w-full rounded-xl border border-[#C5D83B] bg-white p-3 text-sm text-center tracking-[0.3em] font-medium focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all placeholder:text-zinc-300 disabled:opacity-50"
                             />
                           </div>
                           {!expired ? (
                             <button
                               type="button"
                               onClick={verifyCode}
-                              className="bg-[#F97316] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#EA580C] transition-colors"
+                              className="bg-[#C5D83B] text-zinc-900 text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#b8cb30] transition-colors"
                             >
                               확인
                             </button>
@@ -558,7 +558,7 @@ export default function StudentSignup() {
                               type="button"
                               onClick={sendVerificationCode}
                               disabled={loading}
-                              className="bg-[#F97316] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#EA580C] transition-colors disabled:opacity-50"
+                              className="bg-[#C5D83B] text-zinc-900 text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#b8cb30] transition-colors disabled:opacity-50"
                             >
                               재전송
                             </button>
@@ -622,7 +622,7 @@ export default function StudentSignup() {
 
                     <button
                       type="submit"
-                      className="w-full mt-2 bg-[#F97316] text-white text-sm font-medium px-5 py-3 rounded-xl hover:bg-[#EA580C] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                      className="w-full mt-2 bg-[#C5D83B] text-zinc-900 text-sm font-medium px-5 py-3 rounded-xl hover:bg-[#b8cb30] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                       disabled={!isEmailVerified}
                     >
                       다음 단계 <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
@@ -655,12 +655,12 @@ export default function StudentSignup() {
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-medium text-zinc-700">사진 등록 현황</span>
                       <span className="text-sm text-zinc-400">
-                        <span className={`font-semibold ${uploadedCount === 3 ? "text-[#9A3412]" : "text-zinc-700"}`}>{uploadedCount}</span> / 3장
+                        <span className={`font-semibold ${uploadedCount === 3 ? "text-[#5a6b10]" : "text-zinc-700"}`}>{uploadedCount}</span> / 3장
                       </span>
                     </div>
                     <div className="w-full bg-zinc-100 rounded-full h-1.5 overflow-hidden">
                       <motion.div
-                        className="bg-[#F97316] h-full rounded-full"
+                        className="bg-[#C5D83B] h-full rounded-full"
                         initial={{ width: 0 }}
                         animate={{ width: `${(uploadedCount / 3) * 100}%` }}
                         transition={spring}
@@ -688,14 +688,14 @@ export default function StudentSignup() {
 
                           {photos[type] ? (
                             /* Uploaded state */
-                            <div className="relative group rounded-xl border border-[#F97316] bg-zinc-900 aspect-[3/4] overflow-hidden">
+                            <div className="relative group rounded-xl border border-[#C5D83B] bg-zinc-900 aspect-[3/4] overflow-hidden">
                               <img
                                 src={photos[type]!}
                                 alt={label}
                                 className="w-full h-full object-cover"
                               />
                               {/* Success badge */}
-                              <div className="absolute top-2 right-2 bg-[#F97316] p-1 rounded-md shadow-sm">
+                              <div className="absolute top-2 right-2 bg-[#C5D83B] p-1 rounded-md shadow-sm">
                                 <Check className="w-3 h-3 text-white" strokeWidth={2} />
                               </div>
                               {/* Hover overlay */}
@@ -723,7 +723,7 @@ export default function StudentSignup() {
                             <button
                               type="button"
                               onClick={() => fileInputRefs[type].current?.click()}
-                              className="relative rounded-xl border-2 border-dashed border-zinc-200 bg-zinc-50/50 aspect-[3/4] overflow-hidden cursor-pointer transition-all hover:border-[#F97316] hover:bg-[#F97316]/10/30 group flex flex-col items-center justify-center"
+                              className="relative rounded-xl border-2 border-dashed border-zinc-200 bg-zinc-50/50 aspect-[3/4] overflow-hidden cursor-pointer transition-all hover:border-[#C5D83B] hover:bg-[#C5D83B]/10/30 group flex flex-col items-center justify-center"
                             >
                               {/* Guideline illustration */}
                               <div className="w-24 h-28 opacity-40 group-hover:opacity-60 transition-opacity mb-2">
@@ -732,10 +732,10 @@ export default function StudentSignup() {
 
                               {/* Upload prompt */}
                               <div className="flex flex-col items-center gap-1">
-                                <div className="w-8 h-8 rounded-lg bg-zinc-100 group-hover:bg-[#F97316]/20 flex items-center justify-center transition-colors">
-                                  <ImagePlus className="w-4 h-4 text-zinc-400 group-hover:text-[#9A3412] transition-colors" strokeWidth={1.5} />
+                                <div className="w-8 h-8 rounded-lg bg-zinc-100 group-hover:bg-[#C5D83B]/20 flex items-center justify-center transition-colors">
+                                  <ImagePlus className="w-4 h-4 text-zinc-400 group-hover:text-[#5a6b10] transition-colors" strokeWidth={1.5} />
                                 </div>
-                                <span className="text-[11px] font-medium text-zinc-400 group-hover:text-[#9A3412] transition-colors">
+                                <span className="text-[11px] font-medium text-zinc-400 group-hover:text-[#5a6b10] transition-colors">
                                   파일 선택
                                 </span>
                               </div>
@@ -766,7 +766,7 @@ export default function StudentSignup() {
                             type="button"
                             onClick={handleAuthenticateFace}
                             disabled={uploadedCount < 3 || authenticating}
-                            className="flex-[2] py-2.5 bg-[#F97316] text-white text-sm font-medium rounded-xl hover:bg-[#EA580C] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                            className="flex-[2] py-2.5 bg-[#C5D83B] text-zinc-900 text-sm font-medium rounded-xl hover:bg-[#b8cb30] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                           >
                             {authenticating ? <RefreshCcw className="w-4 h-4 animate-spin" strokeWidth={1.5} /> : <ShieldCheck className="w-4 h-4" strokeWidth={1.5} />}
                             {authenticating ? "얼굴 모델 분석 중..." : "얼굴 인증 및 모델 생성"}
@@ -774,9 +774,9 @@ export default function StudentSignup() {
                         </div>
                       ) : (
                         <div className="flex flex-col gap-3">
-                          <div className="bg-[#F97316]/10 border border-[#F97316] rounded-xl p-3.5 flex items-center justify-center gap-2.5">
-                            <ShieldCheck className="w-5 h-5 text-[#9A3412]" strokeWidth={1.5} />
-                            <span className="text-sm font-medium text-[#9A3412]">인증 완료 (생체 데이터 생성됨)</span>
+                          <div className="bg-[#C5D83B]/10 border border-[#C5D83B] rounded-xl p-3.5 flex items-center justify-center gap-2.5">
+                            <ShieldCheck className="w-5 h-5 text-[#5a6b10]" strokeWidth={1.5} />
+                            <span className="text-sm font-medium text-[#5a6b10]">인증 완료 (생체 데이터 생성됨)</span>
                           </div>
                           <div className="flex gap-3">
                             <button
@@ -790,7 +790,7 @@ export default function StudentSignup() {
                               type="button"
                               onClick={handleSubmit}
                               disabled={loading}
-                              className="flex-[2] py-2.5 bg-[#F97316] text-white text-sm font-medium rounded-xl hover:bg-[#EA580C] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                              className="flex-[2] py-2.5 bg-[#C5D83B] text-zinc-900 text-sm font-medium rounded-xl hover:bg-[#b8cb30] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                             >
                               {loading ? "처리 중..." : "가입 완료"}
                             </button>
@@ -805,7 +805,7 @@ export default function StudentSignup() {
           </div>
 
           <div className="mt-5 text-center">
-            <Link to="/login" className="text-sm text-zinc-400 hover:text-[#9A3412] transition-colors">
+            <Link to="/login" className="text-sm text-zinc-400 hover:text-[#5a6b10] transition-colors">
               가입 취소 및 로그인으로 돌아가기
             </Link>
           </div>
