@@ -18,7 +18,7 @@ const detailedRecords = [
 ];
 
 const statusColors = {
-  "출석": "bg-[#C5D83B]/20 text-[#5a6b10]",
+  "출석": "bg-[#F97316]/20 text-[#9A3412]",
   "결석": "bg-rose-100 text-rose-700",
   "지각": "bg-amber-100 text-amber-700",
 };
@@ -56,18 +56,18 @@ export default function StudentStats() {
             <div
               key={course.name}
               onClick={() => navigate(`/student/stats/${index + 1}`)}
-              className="bg-white rounded-xl border border-zinc-200 p-5 cursor-pointer hover:shadow-md hover:border-[#C5D83B]/50 transition-all group"
+              className="bg-white rounded-xl border border-zinc-200 p-5 cursor-pointer hover:shadow-md hover:border-[#F97316]/50 transition-all group"
             >
               <div className="flex items-center justify-between mb-1">
                 <h3 className="text-sm font-semibold text-zinc-900">{course.name}</h3>
                 <div className="flex items-center gap-2">
                   <span className="text-lg font-bold text-zinc-900">{course.rate}%</span>
-                  <ArrowRight className="w-4 h-4 text-zinc-300 group-hover:text-[#C5D83B] transition-colors" />
+                  <ArrowRight className="w-4 h-4 text-zinc-300 group-hover:text-[#F97316] transition-colors" />
                 </div>
               </div>
               <p className="text-xs text-zinc-400 mb-3">{course.professor}</p>
               <div className="w-full bg-zinc-100 rounded-full h-2 mb-1">
-                <div className="h-full rounded-full bg-[#C5D83B]" style={{ width: `${course.rate}%` }} />
+                <div className="h-full rounded-full bg-[#F97316]" style={{ width: `${course.rate}%` }} />
               </div>
               <p className="text-[10px] text-zinc-400 uppercase tracking-wider mt-1">ATTENDANCE RATE</p>
             </div>
@@ -192,7 +192,7 @@ export default function StudentStats() {
               </div>
               <div>
                 <label className="text-sm font-medium text-zinc-700 mb-1 block">내용</label>
-                <textarea placeholder="공결 사유" className="w-full rounded-lg border border-zinc-200 p-3 text-sm resize-none h-28 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30" />
+                <textarea placeholder="공결 사유" className="w-full rounded-lg border border-zinc-200 p-3 text-sm resize-none h-28 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#F97316]/30" />
               </div>
               <div>
                 <label className="text-sm font-medium text-zinc-700 mb-1 block">증빙 서류 첨부</label>

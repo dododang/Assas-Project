@@ -62,7 +62,7 @@ export default function StudentCourses() {
               }`}
             >
               공지사항
-              {activeTab === "notices" && <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C5D83B]" />}
+              {activeTab === "notices" && <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#F97316]" />}
             </button>
             <button
               onClick={() => setActiveTab("qa")}
@@ -71,13 +71,13 @@ export default function StudentCourses() {
               }`}
             >
               Q&A
-              {activeTab === "qa" && <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C5D83B]" />}
+              {activeTab === "qa" && <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#F97316]" />}
             </button>
             {activeTab === "qa" && (
               <div className="ml-auto flex items-center pr-4">
                 <button
                   onClick={() => setShowQuestionModal(true)}
-                  className="flex items-center gap-2 bg-[#C5D83B] text-zinc-900 text-sm font-medium px-4 py-2 rounded-full hover:bg-[#b8cb30] transition-colors"
+                  className="flex items-center gap-2 bg-[#F97316] text-white text-sm font-medium px-4 py-2 rounded-full hover:bg-[#EA580C] transition-colors"
                 >
                   <Plus className="w-4 h-4" /> 질문하기
                 </button>
@@ -166,9 +166,9 @@ export default function StudentCourses() {
                     </div>
                     {/* Professor Answer */}
                     {q.answer && (
-                      <div className="mt-3 p-3 bg-[#C5D83B]/10 rounded-lg border border-[#C5D83B]/20">
+                      <div className="mt-3 p-3 bg-[#F97316]/10 rounded-lg border border-[#F97316]/20">
                         <div className="flex items-center gap-1.5 mb-1">
-                          <span className="text-[10px] font-semibold text-[#5a6b10] bg-[#C5D83B]/30 px-2 py-0.5 rounded">교수님 답변</span>
+                          <span className="text-[10px] font-semibold text-[#9A3412] bg-[#F97316]/30 px-2 py-0.5 rounded">교수님 답변</span>
                         </div>
                         <p className="text-sm text-zinc-700">{q.answer}</p>
                       </div>
@@ -210,7 +210,7 @@ export default function StudentCourses() {
                 </div>
                 <div>
                   <label className="text-sm font-medium text-zinc-700 mb-2 block">제목</label>
-                  <input placeholder="궁금한 내용의 핵심을 제목으로 적어주세요" className="w-full rounded-lg border border-zinc-200 p-3 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B]" />
+                  <input placeholder="궁금한 내용의 핵심을 제목으로 적어주세요" className="w-full rounded-lg border border-zinc-200 p-3 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]" />
                 </div>
                 <div>
                   <label className="text-sm font-medium text-zinc-700 mb-2 block">내용</label>
@@ -268,7 +268,7 @@ export default function StudentCourses() {
           <select
             value={semester}
             onChange={(e) => setSemester(e.target.value)}
-            className="appearance-none cursor-pointer rounded-lg border border-zinc-200 bg-white px-4 py-2.5 pr-9 text-sm font-medium text-zinc-700 focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30"
+            className="appearance-none cursor-pointer rounded-lg border border-zinc-200 bg-white px-4 py-2.5 pr-9 text-sm font-medium text-zinc-700 focus:outline-none focus:ring-2 focus:ring-[#F97316]/30"
           >
             <option>2026학년도 1학기</option>
             <option>2025학년도 2학기</option>
@@ -291,7 +291,7 @@ export default function StudentCourses() {
             </div>
             <button
               onClick={() => handleEnterCourse(course)}
-              className="flex items-center gap-2 bg-[#C5D83B] text-zinc-900 text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#b8cb30] transition-colors shrink-0"
+              className="flex items-center gap-2 bg-[#F97316] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#EA580C] transition-colors shrink-0"
             >
               강의실 입장 <ArrowRight className="w-4 h-4" />
             </button>

@@ -13,7 +13,7 @@ const Toaster = () => {
           title: "text-sm font-medium leading-snug",
           description: "text-xs leading-relaxed mt-0.5",
           success:
-            "bg-[#C5D83B]/10 border-[#C5D83B]/60 text-[#5a6b10] [&_[data-icon]]:text-[#5a6b10]",
+            "bg-[#F97316]/10 border-[#F97316]/60 text-[#9A3412] [&_[data-icon]]:text-[#9A3412]",
           error:
             "bg-rose-50/95 border-rose-200/60 text-rose-800 [&_[data-icon]]:text-rose-500",
           warning:
@@ -22,7 +22,7 @@ const Toaster = () => {
           default:
             "bg-white/95 border-zinc-200/60 text-zinc-800 [&_[data-icon]]:text-zinc-400",
           actionButton:
-            "text-xs font-medium px-3 py-1.5 rounded-lg bg-[#C5D83B] text-zinc-900 hover:bg-[#b8cb30] transition-colors",
+            "text-xs font-medium px-3 py-1.5 rounded-lg bg-[#F97316] text-white hover:bg-[#EA580C] transition-colors",
           cancelButton:
             "text-xs font-medium px-3 py-1.5 rounded-lg bg-zinc-100 text-zinc-600 hover:bg-zinc-200 transition-colors",
           closeButton:

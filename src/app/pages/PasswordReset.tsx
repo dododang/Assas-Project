@@ -125,15 +125,15 @@ export default function PasswordReset() {
   const currentStep = stepTitles[step];
 
   return (
-    <div className="min-h-[100dvh] bg-[#C5D83B]/10 flex flex-col p-3 sm:p-6 md:p-8 lg:p-6 relative overflow-hidden">
+    <div className="min-h-[100dvh] bg-[#F97316]/10 flex flex-col p-3 sm:p-6 md:p-8 lg:p-6 relative overflow-hidden">
 
       {/* Floating Shapes */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-20 -right-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#C5D83B]/20 border border-[#C5D83B]/30 backdrop-blur-sm animate-[float1_18s_ease-in-out_infinite]" />
+        <div className="absolute -top-20 -right-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#F97316]/20 border border-[#F97316]/30 backdrop-blur-sm animate-[float1_18s_ease-in-out_infinite]" />
         <div className="absolute bottom-[10%] -left-16 w-52 h-52 sm:w-72 sm:h-72 rounded-3xl bg-teal-300/15 border border-teal-200/25 backdrop-blur-sm rotate-12 animate-[float2_22s_ease-in-out_infinite]" />
         <div className="absolute top-[35%] left-[8%] w-28 h-28 sm:w-40 sm:h-40 rounded-full bg-cyan-300/15 border border-cyan-200/20 backdrop-blur-sm animate-[float3_15s_ease-in-out_infinite]" />
-        <div className="absolute top-[18%] left-[22%] w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#C5D83B]/10 border border-[#C5D83B]/20 animate-[float1_12s_ease-in-out_infinite_reverse]" />
-        <div className="absolute bottom-[20%] right-[12%] w-36 h-36 sm:w-48 sm:h-48 rounded-full border-2 border-[#C5D83B]/20 animate-[float3_20s_ease-in-out_infinite]" />
+        <div className="absolute top-[18%] left-[22%] w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#F97316]/10 border border-[#F97316]/20 animate-[float1_12s_ease-in-out_infinite_reverse]" />
+        <div className="absolute bottom-[20%] right-[12%] w-36 h-36 sm:w-48 sm:h-48 rounded-full border-2 border-[#F97316]/20 animate-[float3_20s_ease-in-out_infinite]" />
         <div className="absolute top-[8%] left-[55%] w-20 h-20 sm:w-28 sm:h-28 rounded-xl bg-teal-200/10 border border-teal-200/20 backdrop-blur-sm -rotate-6 animate-[float2_16s_ease-in-out_infinite_reverse]" />
       </div>
 
@@ -144,7 +144,7 @@ export default function PasswordReset() {
         transition={spring}
         className="flex items-center gap-2.5"
       >
-        <div className="w-11 h-11 rounded-xl bg-[#C5D83B] flex items-center justify-center shadow-[0_8px_30px_-8px_rgba(197,216,59,0.35)]">
+        <div className="w-11 h-11 rounded-xl bg-[#F97316] flex items-center justify-center shadow-[0_8px_30px_-8px_rgba(197,216,59,0.35)]">
           <GraduationCap className="w-6 h-6 text-zinc-900" strokeWidth={1.5} />
         </div>
         <span className="text-xl font-bold tracking-tight text-zinc-900">ASaaS</span>
@@ -168,9 +168,9 @@ export default function PasswordReset() {
                     <div
                       className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold transition-all duration-300 ${
                         s < step
-                          ? "bg-[#C5D83B] text-zinc-900"
+                          ? "bg-[#F97316] text-white"
                           : s === step
-                          ? "bg-[#C5D83B] text-zinc-900 shadow-[0_4px_12px_-2px_rgba(197,216,59,0.4)]"
+                          ? "bg-[#F97316] text-white shadow-[0_4px_12px_-2px_rgba(197,216,59,0.4)]"
                           : "bg-zinc-100 text-zinc-400"
                       }`}
                     >
@@ -183,7 +183,7 @@ export default function PasswordReset() {
                       )}
                     </div>
                     {s < 3 && (
-                      <div className={`w-8 sm:w-12 h-0.5 rounded-full transition-all duration-300 ${s < step ? "bg-[#C5D83B]" : "bg-zinc-200"}`} />
+                      <div className={`w-8 sm:w-12 h-0.5 rounded-full transition-all duration-300 ${s < step ? "bg-[#F97316]" : "bg-zinc-200"}`} />
                     )}
                   </div>
                 ))}
@@ -228,7 +228,7 @@ export default function PasswordReset() {
                         placeholder="example@university.ac.kr"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full bg-zinc-50/80 border border-zinc-200/80 rounded-xl py-3.5 pl-11 pr-4 text-zinc-900 placeholder:text-zinc-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                        className="w-full bg-zinc-50/80 border border-zinc-200/80 rounded-xl py-3.5 pl-11 pr-4 text-zinc-900 placeholder:text-zinc-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] transition-all"
                         required
                       />
                     </div>
@@ -250,7 +250,7 @@ export default function PasswordReset() {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <label className="text-sm font-medium text-zinc-600">인증번호</label>
-                      <span className={`text-sm font-mono font-semibold ${expired ? "text-rose-500" : timeLeft <= 30 ? "text-amber-500" : "text-[#5a6b10]"}`}>
+                      <span className={`text-sm font-mono font-semibold ${expired ? "text-rose-500" : timeLeft <= 30 ? "text-amber-500" : "text-[#9A3412]"}`}>
                         {expired ? "만료됨" : formatTime(timeLeft)}
                       </span>
                     </div>
@@ -266,7 +266,7 @@ export default function PasswordReset() {
                         value={code}
                         onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                         disabled={expired}
-                        className="w-full bg-zinc-50/80 border border-zinc-200/80 rounded-xl py-3.5 pl-11 pr-4 text-zinc-900 placeholder:text-zinc-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all tracking-[0.3em] text-center font-mono disabled:opacity-50"
+                        className="w-full bg-zinc-50/80 border border-zinc-200/80 rounded-xl py-3.5 pl-11 pr-4 text-zinc-900 placeholder:text-zinc-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] transition-all tracking-[0.3em] text-center font-mono disabled:opacity-50"
                         required
                       />
                     </div>
@@ -279,7 +279,7 @@ export default function PasswordReset() {
                     type="button"
                     onClick={handleResendCode}
                     disabled={loading}
-                    className={`w-full text-sm transition-colors ${expired ? "font-medium text-[#5a6b10] hover:text-[#5a6b10]" : "text-zinc-400 hover:text-[#5a6b10]"}`}
+                    className={`w-full text-sm transition-colors ${expired ? "font-medium text-[#9A3412] hover:text-[#9A3412]" : "text-zinc-400 hover:text-[#9A3412]"}`}
                   >
                     인증번호 재전송
                   </button>
@@ -307,7 +307,7 @@ export default function PasswordReset() {
                         placeholder="8자 이상 입력"
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
-                        className="w-full bg-zinc-50/80 border border-zinc-200/80 rounded-xl py-3.5 pl-11 pr-12 text-zinc-900 placeholder:text-zinc-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                        className="w-full bg-zinc-50/80 border border-zinc-200/80 rounded-xl py-3.5 pl-11 pr-12 text-zinc-900 placeholder:text-zinc-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] transition-all"
                         required
                       />
                       <button
@@ -331,7 +331,7 @@ export default function PasswordReset() {
                         placeholder="비밀번호를 다시 입력"
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
-                        className="w-full bg-zinc-50/80 border border-zinc-200/80 rounded-xl py-3.5 pl-11 pr-12 text-zinc-900 placeholder:text-zinc-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                        className="w-full bg-zinc-50/80 border border-zinc-200/80 rounded-xl py-3.5 pl-11 pr-12 text-zinc-900 placeholder:text-zinc-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] transition-all"
                         required
                       />
                       <button
@@ -359,8 +359,8 @@ export default function PasswordReset() {
                   transition={spring}
                   className="flex flex-col items-center text-center py-4"
                 >
-                  <div className="w-16 h-16 rounded-full bg-[#C5D83B]/10 flex items-center justify-center mb-6">
-                    <CheckCircle2 className="w-8 h-8 text-[#5a6b10]" strokeWidth={1.5} />
+                  <div className="w-16 h-16 rounded-full bg-[#F97316]/10 flex items-center justify-center mb-6">
+                    <CheckCircle2 className="w-8 h-8 text-[#9A3412]" strokeWidth={1.5} />
                   </div>
                   <p className="text-sm text-zinc-500 mb-8">
                     새 비밀번호로 로그인해 주세요.
@@ -368,7 +368,7 @@ export default function PasswordReset() {
                   <motion.button
                     whileTap={{ scale: 0.98 }}
                     onClick={() => navigate("/login")}
-                    className="w-full py-3.5 rounded-xl font-semibold text-zinc-900 text-[15px] bg-[#C5D83B] hover:bg-[#b8cb30] shadow-[0_8px_30px_-8px_rgba(197,216,59,0.3)] transition-all duration-200 flex items-center justify-center gap-2"
+                    className="w-full py-3.5 rounded-xl font-semibold text-zinc-900 text-[15px] bg-[#F97316] hover:bg-[#EA580C] shadow-[0_8px_30px_-8px_rgba(197,216,59,0.3)] transition-all duration-200 flex items-center justify-center gap-2"
                   >
                     로그인으로 이동
                     <ArrowRight className="w-4 h-4" strokeWidth={2} />
@@ -384,7 +384,7 @@ export default function PasswordReset() {
                   whileHover={{ x: -3 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => navigate("/login")}
-                  className="flex items-center gap-1.5 text-sm font-medium text-zinc-400 hover:text-[#5a6b10] transition-colors"
+                  className="flex items-center gap-1.5 text-sm font-medium text-zinc-400 hover:text-[#9A3412] transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" strokeWidth={2} />
                   로그인으로 돌아가기
@@ -405,7 +405,7 @@ function SubmitButton({ loading, label }: { loading: boolean; label: string }) {
         type="submit"
         disabled={loading}
         whileTap={{ scale: 0.98 }}
-        className="w-full py-3.5 rounded-xl font-semibold text-zinc-900 text-[15px] bg-[#C5D83B] hover:bg-[#b8cb30] shadow-[0_8px_30px_-8px_rgba(197,216,59,0.3)] disabled:opacity-50 transition-all duration-200 flex items-center justify-center gap-2"
+        className="w-full py-3.5 rounded-xl font-semibold text-zinc-900 text-[15px] bg-[#F97316] hover:bg-[#EA580C] shadow-[0_8px_30px_-8px_rgba(197,216,59,0.3)] disabled:opacity-50 transition-all duration-200 flex items-center justify-center gap-2"
       >
         {loading ? (
           <motion.div

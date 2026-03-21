@@ -8,7 +8,7 @@ const timeSlots = [
 const days = ["월", "화", "수", "목", "금"];
 
 const courses = [
-  { name: "데이터베이스", professor: "김교수", room: "G301", day: 0, startTime: 9, duration: 2, color: "bg-[#C5D83B]/10 text-[#5a6b10] border-[#C5D83B]" },
+  { name: "데이터베이스", professor: "김교수", room: "G301", day: 0, startTime: 9, duration: 2, color: "bg-[#F97316]/10 text-[#9A3412] border-[#F97316]" },
   { name: "알고리즘", professor: "이교수", room: "G405", day: 0, startTime: 13, duration: 2, color: "bg-amber-50 text-amber-700 border-amber-200" },
   { name: "웹프로그래밍", professor: "박교수", room: "IT201", day: 1, startTime: 10, duration: 2, color: "bg-sky-50 text-sky-700 border-sky-200" },
   { name: "운영체제", professor: "최교수", room: "G502", day: 2, startTime: 14, duration: 2, color: "bg-rose-50 text-rose-700 border-rose-200" },
@@ -29,7 +29,7 @@ export default function StudentTimetable() {
         <div className="bg-white rounded-xl border border-zinc-200  overflow-hidden">
           <div className="px-6 py-4 border-b border-zinc-100 flex items-center justify-between">
             <h2 className="text-lg font-semibold text-zinc-900 tracking-tight">2026학년도 1학기</h2>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#C5D83B]/10 text-[#5a6b10]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F97316]/10 text-[#9A3412]">
               <Clock strokeWidth={1.5} className="w-3.5 h-3.5" />
               진행 중
             </span>

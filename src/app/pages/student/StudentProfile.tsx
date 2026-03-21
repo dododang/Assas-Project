@@ -64,7 +64,7 @@ export default function StudentProfile() {
           {!isEditing && (
             <button
               onClick={() => setIsEditing(true)}
-              className="text-sm font-medium text-[#C5D83B] hover:text-[#a8ba2a] border border-[#C5D83B] px-3 py-1.5 rounded-lg hover:bg-[#C5D83B]/10 transition-colors"
+              className="text-sm font-medium text-[#F97316] hover:text-[#EA580C] border border-[#F97316] px-3 py-1.5 rounded-lg hover:bg-[#F97316]/10 transition-colors"
             >
               정보 수정
             </button>
@@ -77,7 +77,7 @@ export default function StudentProfile() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               disabled={!isEditing}
-              className={`w-full rounded-lg border border-zinc-200 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] ${
+              className={`w-full rounded-lg border border-zinc-200 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] ${
                 !isEditing ? "bg-zinc-50 text-zinc-500 cursor-not-allowed" : "bg-white"
               }`}
             />
@@ -120,7 +120,7 @@ export default function StudentProfile() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="현재 비밀번호"
-                className="w-full rounded-lg border border-zinc-200 p-3 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B]"
+                className="w-full rounded-lg border border-zinc-200 p-3 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
               />
             </div>
             <div className="flex gap-3">
@@ -144,7 +144,7 @@ export default function StudentProfile() {
           <div className="flex items-center justify-between mt-5 pt-4 border-t border-zinc-100">
             <button
               onClick={() => setIsPasswordModalOpen(true)}
-              className="text-sm text-[#C5D83B] hover:text-[#a8ba2a] font-medium underline underline-offset-2 flex items-center gap-1"
+              className="text-sm text-[#F97316] hover:text-[#EA580C] font-medium underline underline-offset-2 flex items-center gap-1"
             >
               <Key className="w-3.5 h-3.5" /> 비밀번호변경
             </button>
@@ -188,7 +188,7 @@ export default function StudentProfile() {
           ))}
         </div>
 
-        <div className="bg-[#C5D83B]/10 rounded-lg p-4 mb-4">
+        <div className="bg-[#F97316]/10 rounded-lg p-4 mb-4">
           <p className="text-sm text-zinc-700 flex items-start gap-2">
             <span className="shrink-0 mt-0.5">💡</span>
             얼굴 사진은 자동 출석 확인에 사용됩니다. 사진을 변경하려면 학과 사무실 또는 관리자에게 문의하세요.
@@ -231,7 +231,7 @@ export default function StudentProfile() {
                     value={currentPwd}
                     onChange={(e) => setCurrentPwd(e.target.value)}
                     placeholder="현재 비밀번호를 입력하세요"
-                    className="w-full rounded-lg border border-zinc-200 p-3 pr-10 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B]"
+                    className="w-full rounded-lg border border-zinc-200 p-3 pr-10 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
                   />
                   <button
                     onClick={() => setShowCurrentPwd(!showCurrentPwd)}
@@ -249,7 +249,7 @@ export default function StudentProfile() {
                     value={newPwd}
                     onChange={(e) => setNewPwd(e.target.value)}
                     placeholder="새 비밀번호를 입력하세요"
-                    className="w-full rounded-lg border border-zinc-200 p-3 pr-10 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B]"
+                    className="w-full rounded-lg border border-zinc-200 p-3 pr-10 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
                   />
                   <button
                     onClick={() => setShowNewPwd(!showNewPwd)}
@@ -267,7 +267,7 @@ export default function StudentProfile() {
                     value={confirmNewPwd}
                     onChange={(e) => setConfirmNewPwd(e.target.value)}
                     placeholder="새 비밀번호를 다시 입력하세요"
-                    className="w-full rounded-lg border border-zinc-200 p-3 pr-10 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B]"
+                    className="w-full rounded-lg border border-zinc-200 p-3 pr-10 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
                   />
                   <button
                     onClick={() => setShowConfirmPwd(!showConfirmPwd)}

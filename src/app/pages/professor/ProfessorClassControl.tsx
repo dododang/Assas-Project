@@ -88,11 +88,11 @@ export default function ProfessorClassControl() {
             className={`bg-white rounded-xl border overflow-hidden p-5 transition-all
               ${isActive ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}
               ${selectedCourse.id === course.id
-                ? 'border-[#C5D83B] ring-2 ring-[#C5D83B]/30'
+                ? 'border-[#F97316] ring-2 ring-[#F97316]/30'
                 : 'border-zinc-200  hover:border-zinc-300'}`}
           >
             <div className="flex items-start gap-3 mb-3">
-              <div className={`p-2 rounded-xl shrink-0 ${selectedCourse.id === course.id ? 'bg-[#C5D83B]/10 text-[#5a6b10]' : 'bg-zinc-100 text-zinc-500'}`}>
+              <div className={`p-2 rounded-xl shrink-0 ${selectedCourse.id === course.id ? 'bg-[#F97316]/10 text-[#9A3412]' : 'bg-zinc-100 text-zinc-500'}`}>
                 <BookOpen className="w-4 h-4" strokeWidth={1.5} />
               </div>
               <h2 className="text-base font-semibold text-zinc-900">{course.name}</h2>
@@ -131,8 +131,8 @@ export default function ProfessorClassControl() {
                   </>
                 ) : (
                   <>
-                    <RefreshCcw className="w-12 h-12 text-[#5a6b10] mb-3 animate-spin-slow" strokeWidth={1.5} />
-                    <p className="text-[#5a6b10] font-semibold text-lg relative z-10">데이터 수신 중...</p>
+                    <RefreshCcw className="w-12 h-12 text-[#9A3412] mb-3 animate-spin-slow" strokeWidth={1.5} />
+                    <p className="text-[#9A3412] font-semibold text-lg relative z-10">데이터 수신 중...</p>
                     <p className="text-zinc-400 text-xs mt-1 font-mono relative z-10">마지막 스캔: {lastCaptureTime?.toLocaleTimeString()}</p>
 
                     <div className="absolute top-3 left-3">
@@ -147,7 +147,7 @@ export default function ProfessorClassControl() {
 
               <div className="flex gap-3">
                 {!isActive ? (
-                  <Button onClick={startSimulation} className="flex-1 bg-[#C5D83B] text-zinc-900 text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#b8cb30] h-12">
+                  <Button onClick={startSimulation} className="flex-1 bg-[#F97316] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#EA580C] h-12">
                     <Play className="w-4 h-4 mr-2 fill-current" />
                     모니터링 시작
                   </Button>
@@ -169,13 +169,13 @@ export default function ProfessorClassControl() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={spring}
-                  className="p-4 bg-[#C5D83B]/10 rounded-xl border border-[#C5D83B]/30"
+                  className="p-4 bg-[#F97316]/10 rounded-xl border border-[#F97316]/30"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-medium text-[#5a6b10]">진행 시간</span>
-                    <span className="text-2xl font-bold text-[#5a6b10] tracking-tight font-mono">{formatTime(elapsedTime)}</span>
+                    <span className="text-xs font-medium text-[#9A3412]">진행 시간</span>
+                    <span className="text-2xl font-bold text-[#9A3412] tracking-tight font-mono">{formatTime(elapsedTime)}</span>
                   </div>
-                  <div className="text-xs text-[#5a6b10] font-medium">
+                  <div className="text-xs text-[#9A3412] font-medium">
                     센서 수신 간격: 매 2분 (데모: 5초)
                   </div>
                 </motion.div>
@@ -203,7 +203,7 @@ export default function ProfessorClassControl() {
                 </div>
                 <div className="h-2 bg-zinc-100 rounded-full overflow-hidden">
                   <motion.div
-                    className="h-full bg-[#C5D83B] rounded-full"
+                    className="h-full bg-[#F97316] rounded-full"
                     initial={{ width: 0 }}
                     animate={{ width: `${(attendanceData.present / attendanceData.total) * 100}%` }}
                     transition={{ duration: 0.5 }}
@@ -212,9 +212,9 @@ export default function ProfessorClassControl() {
               </div>
 
               <div className="grid grid-cols-3 gap-3">
-                <div className="p-4 bg-[#C5D83B]/10 rounded-xl text-center border border-[#C5D83B]/30">
-                  <p className="text-3xl font-bold text-[#5a6b10]">{attendanceData.present}</p>
-                  <p className="text-xs font-medium text-[#5a6b10] mt-1">현재 착석</p>
+                <div className="p-4 bg-[#F97316]/10 rounded-xl text-center border border-[#F97316]/30">
+                  <p className="text-3xl font-bold text-[#9A3412]">{attendanceData.present}</p>
+                  <p className="text-xs font-medium text-[#9A3412] mt-1">현재 착석</p>
                 </div>
                 <div className="p-4 bg-rose-50 rounded-xl text-center border border-rose-100">
                   <p className="text-3xl font-bold text-rose-700">{attendanceData.away}</p>
@@ -263,19 +263,19 @@ export default function ProfessorClassControl() {
         <CardContent className="p-6">
           <div className="space-y-4 text-sm text-zinc-700">
             <p className="flex items-start gap-3">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#C5D83B]/10 text-[#5a6b10] text-xs font-semibold shrink-0 mt-0.5">01</span>
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#F97316]/10 text-[#9A3412] text-xs font-semibold shrink-0 mt-0.5">01</span>
               <span><strong className="text-zinc-900">모니터링 시작</strong> 버튼을 누르면 서버가 라즈베리파이 센서의 웹훅을 대기하기 시작합니다.</span>
             </p>
             <p className="flex items-start gap-3">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#C5D83B]/10 text-[#5a6b10] text-xs font-semibold shrink-0 mt-0.5">02</span>
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#F97316]/10 text-[#9A3412] text-xs font-semibold shrink-0 mt-0.5">02</span>
               <span>라즈베리파이는 2분 주기로 교탁 앞 카메라를 통해 전체 학생을 촬영하고, AWS Rekognition으로 얼굴을 검출합니다.</span>
             </p>
             <p className="flex items-start gap-3">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#C5D83B]/10 text-[#5a6b10] text-xs font-semibold shrink-0 mt-0.5">03</span>
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#F97316]/10 text-[#9A3412] text-xs font-semibold shrink-0 mt-0.5">03</span>
               <span>얼굴 매칭 결과(착석 여부)만 백엔드로 전송되며, 이 페이지에서 실시간으로 렌더링됩니다.</span>
             </p>
             <p className="flex items-start gap-3">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#C5D83B]/10 text-[#5a6b10] text-xs font-semibold shrink-0 mt-0.5">04</span>
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#F97316]/10 text-[#9A3412] text-xs font-semibold shrink-0 mt-0.5">04</span>
               <span><strong className="text-zinc-900">모니터링 종료</strong> 시, 총 강의 시간 중 카메라에 잡힌 비율(체류율)을 계산하여 출석/지각/결석이 최종 확정됩니다.</span>
             </p>
           </div>
