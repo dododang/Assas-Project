@@ -68,11 +68,11 @@ export default function ProfessorHome() {
         <div className="bg-white rounded-xl border border-zinc-200 p-5">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm text-zinc-400">평균 출석률</span>
-            <CheckCircle className="w-4 h-4 text-[#C5D83B]" />
+            <CheckCircle className="w-4 h-4 text-[#4566A8]" />
           </div>
           <span className="text-3xl font-bold text-zinc-900">{stats.avgAttendance}%</span>
           <div className="w-full bg-zinc-100 rounded-full h-1.5 mt-2">
-            <div className="h-full rounded-full bg-[#C5D83B]" style={{ width: `${stats.avgAttendance}%` }} />
+            <div className="h-full rounded-full bg-[#4566A8]" style={{ width: `${stats.avgAttendance}%` }} />
           </div>
         </div>
         <div className="bg-white rounded-xl border border-zinc-200 p-5">
@@ -85,7 +85,7 @@ export default function ProfessorHome() {
         <div className="bg-zinc-900 rounded-xl p-5">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm text-zinc-400">오늘 강의</span>
-            <Clock className="w-4 h-4 text-[#C5D83B]" />
+            <Clock className="w-4 h-4 text-[#4566A8]" />
           </div>
           <span className="text-3xl font-bold text-white">{stats.todayClasses}<span className="text-base font-medium text-zinc-400 ml-1">개</span></span>
         </div>
@@ -111,13 +111,13 @@ export default function ProfessorHome() {
               <span>수업 진행률</span>
             </div>
             <div className="w-full bg-zinc-200 rounded-full h-2">
-              <div className="h-full rounded-full bg-[#C5D83B]" style={{ width: "45%" }} />
+              <div className="h-full rounded-full bg-[#4566A8]" style={{ width: "45%" }} />
             </div>
           </div>
 
           {/* Action Buttons */}
           <div className="flex gap-3">
-            <button className="flex-1 flex items-center justify-center gap-2 bg-[#C5D83B] text-zinc-900 font-semibold py-4 rounded-xl hover:bg-[#b8cb30] transition-colors text-sm">
+            <button className="flex-1 flex items-center justify-center gap-2 bg-[#4566A8] text-white font-semibold py-4 rounded-xl hover:bg-[#3A5A99] transition-colors text-sm">
               <Play className="w-5 h-5" /> 출석체크 시작
             </button>
             <button className="flex-1 flex items-center justify-center gap-2 bg-white border border-zinc-200 text-zinc-700 font-semibold py-4 rounded-xl hover:bg-zinc-50 transition-colors text-sm">
@@ -131,14 +131,14 @@ export default function ProfessorHome() {
           <h2 className="text-lg font-bold text-zinc-900 flex items-center gap-2 mb-4">
             <Clock className="w-5 h-5 text-zinc-400" /> 오늘의 강의 일정
           </h2>
-          <div className="border-t-2 border-[#C5D83B] mb-4" />
+          <div className="border-t-2 border-[#4566A8] mb-4" />
           <div className="space-y-4">
             {todaySchedule.map((course) => (
               <div key={course.id} className="bg-white rounded-xl border border-zinc-200 p-5 flex items-center justify-between">
                 <div>
                   <span className={`inline-block px-2.5 py-1 rounded-md text-[10px] font-medium mb-2 ${
                     course.status === "진행 중"
-                      ? "bg-[#C5D83B]/20 text-[#5a6b10]"
+                      ? "bg-[#4566A8]/20 text-[#2B4170]"
                       : "bg-zinc-100 text-zinc-500"
                   }`}>
                     {course.status}

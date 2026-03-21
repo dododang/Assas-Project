@@ -180,7 +180,7 @@ export default function AdminStudentManagement() {
           </button>
           <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
             <DialogTrigger asChild>
-              <button className="bg-[#C5D83B] text-zinc-900 text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#b8cb30] transition-colors flex items-center gap-2">
+              <button className="bg-[#4566A8] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#3A5A99] transition-colors flex items-center gap-2">
                 <Plus className="w-4 h-4" strokeWidth={1.5} /> 학생 추가
               </button>
             </DialogTrigger>
@@ -202,7 +202,7 @@ export default function AdminStudentManagement() {
                     value={studentId}
                     onChange={(e) => setStudentId(e.target.value)}
                     placeholder="20240101"
-                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -213,7 +213,7 @@ export default function AdminStudentManagement() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="홍길동"
-                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -224,7 +224,7 @@ export default function AdminStudentManagement() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="hong@university.ac.kr"
-                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -235,7 +235,7 @@ export default function AdminStudentManagement() {
                     value={dept}
                     onChange={(e) => setDept(e.target.value)}
                     placeholder="컴퓨터공학과"
-                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -247,12 +247,12 @@ export default function AdminStudentManagement() {
                     value={grade}
                     onChange={(e) => setGrade(e.target.value)}
                     placeholder="3"
-                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
                   />
                 </div>
                 <button
                   onClick={handleAdd}
-                  className="w-full bg-[#C5D83B] text-zinc-900 text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#b8cb30] transition-colors mt-2"
+                  className="w-full bg-[#4566A8] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#3A5A99] transition-colors mt-2"
                 >
                   추가하기
                 </button>
@@ -278,7 +278,7 @@ export default function AdminStudentManagement() {
             placeholder="이름, 학번, 이메일, 학과로 검색..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-xl border border-zinc-200 bg-white p-3 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+            className="w-full rounded-xl border border-zinc-200 bg-white p-3 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
           />
         </div>
       </motion.div>
@@ -346,7 +346,7 @@ export default function AdminStudentManagement() {
                     {student.dept}
                   </td>
                   <td className="px-6 py-4 text-sm text-center">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#C5D83B]/10 text-[#5a6b10]">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#4566A8]/10 text-[#2B4170]">
                       {student.grade}학년
                     </span>
                   </td>
@@ -391,7 +391,7 @@ export default function AdminStudentManagement() {
                               <input
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
                               />
                             </div>
                             <div className="space-y-1.5">
@@ -401,7 +401,7 @@ export default function AdminStudentManagement() {
                               <input
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
                               />
                             </div>
                             <div className="space-y-1.5">
@@ -411,7 +411,7 @@ export default function AdminStudentManagement() {
                               <input
                                 value={dept}
                                 onChange={(e) => setDept(e.target.value)}
-                                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
                               />
                             </div>
                             <div className="space-y-1.5">
@@ -422,12 +422,12 @@ export default function AdminStudentManagement() {
                                 type="number"
                                 value={grade}
                                 onChange={(e) => setGrade(e.target.value)}
-                                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
                               />
                             </div>
                             <button
                               onClick={handleUpdate}
-                              className="w-full bg-[#C5D83B] text-zinc-900 text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#b8cb30] transition-colors mt-2"
+                              className="w-full bg-[#4566A8] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#3A5A99] transition-colors mt-2"
                             >
                               수정하기
                             </button>
@@ -515,7 +515,7 @@ export default function AdminStudentManagement() {
                           <input
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                            className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
                           />
                         </div>
                         <div className="space-y-1.5">
@@ -525,7 +525,7 @@ export default function AdminStudentManagement() {
                           <input
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                            className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
                           />
                         </div>
                         <div className="space-y-1.5">
@@ -535,7 +535,7 @@ export default function AdminStudentManagement() {
                           <input
                             value={dept}
                             onChange={(e) => setDept(e.target.value)}
-                            className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                            className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
                           />
                         </div>
                         <div className="space-y-1.5">
@@ -546,12 +546,12 @@ export default function AdminStudentManagement() {
                             type="number"
                             value={grade}
                             onChange={(e) => setGrade(e.target.value)}
-                            className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5D83B]/30 focus:border-[#C5D83B] transition-all"
+                            className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
                           />
                         </div>
                         <button
                           onClick={handleUpdate}
-                          className="w-full bg-[#C5D83B] text-zinc-900 text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#b8cb30] transition-colors mt-2"
+                          className="w-full bg-[#4566A8] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#3A5A99] transition-colors mt-2"
                         >
                           수정하기
                         </button>
@@ -569,7 +569,7 @@ export default function AdminStudentManagement() {
               <p className="text-xs text-zinc-500 truncate">{student.email}</p>
               <div className="flex items-center gap-2">
                 <span className="text-xs text-zinc-500">{student.dept}</span>
-                <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-medium bg-[#C5D83B]/10 text-[#5a6b10]">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-medium bg-[#4566A8]/10 text-[#2B4170]">
                   {student.grade}학년
                 </span>
               </div>
