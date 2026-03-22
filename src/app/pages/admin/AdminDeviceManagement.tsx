@@ -178,8 +178,8 @@ export default function AdminDeviceManagement() {
 
   const statusConfig = {
     online: {
-      dot: "bg-[#4566A8]",
-      badge: "bg-[#4566A8]/10 text-[#2B4170]",
+      dot: "bg-primary",
+      badge: "bg-primary/10 text-primary-dark",
       label: "온라인",
     },
     offline: {
@@ -204,7 +204,7 @@ export default function AdminDeviceManagement() {
         className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
       >
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900">
+          <h1 className="text-3xl font-bold text-zinc-900">
             장비 관리
           </h1>
           <p className="text-sm text-zinc-400 mt-1">
@@ -215,7 +215,7 @@ export default function AdminDeviceManagement() {
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-4 px-4 py-2 bg-white rounded-xl border border-zinc-200 ">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#4566A8]"></span>
+              <span className="w-2 h-2 rounded-full bg-primary"></span>
               <span className="text-xs text-zinc-500">온라인</span>
               <span className="text-sm font-semibold text-zinc-900">
                 {devices.filter((d) => d.status === "online").length}
@@ -250,7 +250,7 @@ export default function AdminDeviceManagement() {
             placeholder="강의실, IP, 기기 ID 검색..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-xl border border-zinc-200 bg-white p-3 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
+            className="w-full rounded-xl border border-zinc-200 bg-white p-3 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
           />
         </div>
         <div className="flex gap-2">
@@ -283,7 +283,7 @@ export default function AdminDeviceManagement() {
                 transition={{ ...spring, delay: index * 0.05 }}
                 className={`bg-white rounded-xl border overflow-hidden cursor-pointer transition-all hover:shadow-sm flex flex-col h-full ${
                   selectedDevice?.id === device.id
-                    ? "border-[#4566A8] shadow-sm"
+                    ? "border-primary shadow-sm"
                     : "border-zinc-200 "
                 }`}
                 onClick={() => setSelectedDevice(device)}
@@ -293,7 +293,7 @@ export default function AdminDeviceManagement() {
                   <div className="flex items-center gap-2.5">
                     {device.status === "online" ? (
                       <Wifi
-                        className="w-4 h-4 text-[#2B4170]"
+                        className="w-4 h-4 text-primary-dark"
                         strokeWidth={1.5}
                       />
                     ) : device.status === "warning" ? (
@@ -334,7 +334,7 @@ export default function AdminDeviceManagement() {
 
                   <div className="grid grid-cols-2 gap-3 mt-auto">
                     <div className="bg-zinc-50/80 rounded-xl px-3 py-2.5">
-                      <span className="text-[10px] text-zinc-400 font-medium">
+                      <span className="text-xs text-zinc-400 font-medium">
                         업타임
                       </span>
                       <p className="text-sm font-medium text-zinc-700 mt-0.5">
@@ -342,7 +342,7 @@ export default function AdminDeviceManagement() {
                       </p>
                     </div>
                     <div className="bg-zinc-50/80 rounded-xl px-3 py-2.5">
-                      <span className="text-[10px] text-zinc-400 font-medium">
+                      <span className="text-xs text-zinc-400 font-medium">
                         마지막 통신
                       </span>
                       <p className="text-sm font-medium text-zinc-700 mt-0.5">
@@ -350,7 +350,7 @@ export default function AdminDeviceManagement() {
                       </p>
                     </div>
                     <div className="bg-zinc-50/80 rounded-xl px-3 py-2.5">
-                      <span className="text-[10px] text-zinc-400 font-medium">
+                      <span className="text-xs text-zinc-400 font-medium">
                         FPS
                       </span>
                       <p
@@ -360,7 +360,7 @@ export default function AdminDeviceManagement() {
                       </p>
                     </div>
                     <div className="bg-zinc-50/80 rounded-xl px-3 py-2.5">
-                      <span className="text-[10px] text-zinc-400 font-medium">
+                      <span className="text-xs text-zinc-400 font-medium">
                         버전
                       </span>
                       <p className="text-sm font-medium text-zinc-700 mt-0.5">
@@ -385,7 +385,7 @@ export default function AdminDeviceManagement() {
                       handleRunFaceTest();
                     }}
                     disabled={device.status === "offline"}
-                    className="flex-1 py-3 text-sm font-medium text-zinc-600 flex items-center justify-center gap-1.5 hover:bg-[#4566A8]/10 hover:text-[#2B4170] transition-colors disabled:opacity-30 disabled:hover:bg-transparent"
+                    className="flex-1 py-3 text-sm font-medium text-zinc-600 flex items-center justify-center gap-1.5 hover:bg-primary/10 hover:text-primary-dark transition-colors disabled:opacity-30 disabled:hover:bg-transparent"
                   >
                     <Camera className="w-4 h-4" strokeWidth={1.5} /> 테스트
                   </button>
@@ -430,9 +430,9 @@ export default function AdminDeviceManagement() {
               {/* Modal Header */}
               <div className="px-6 py-4 border-b border-zinc-100 flex justify-between items-center">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#4566A8]/10 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
                     <Terminal
-                      className="w-4 h-4 text-[#2B4170]"
+                      className="w-4 h-4 text-primary-dark"
                       strokeWidth={1.5}
                     />
                   </div>
@@ -485,10 +485,10 @@ export default function AdminDeviceManagement() {
                             repeat: Infinity,
                             ease: "linear",
                           }}
-                          className="absolute left-0 right-0 h-0.5 bg-[#4566A8] shadow-[0_0_8px_rgba(197,216,59,0.5)]"
+                          className="absolute left-0 right-0 h-0.5 bg-primary shadow-[0_0_8px_rgba(197,216,59,0.5)]"
                         />
-                        <div className="absolute inset-0 bg-[#4566A8]/5 flex items-center justify-center rounded-xl">
-                          <span className="bg-zinc-900/80 text-[#2B4170] px-4 py-2 rounded-lg text-sm font-medium backdrop-blur-sm animate-pulse">
+                        <div className="absolute inset-0 bg-primary/5 flex items-center justify-center rounded-xl">
+                          <span className="bg-zinc-900/80 text-primary-dark px-4 py-2 rounded-lg text-sm font-medium backdrop-blur-sm animate-pulse">
                             분석 중...
                           </span>
                         </div>
@@ -498,18 +498,18 @@ export default function AdminDeviceManagement() {
                     {/* Result Overlay */}
                     {testResult?.status === "success" && (
                       <div className="absolute inset-0 pointer-events-none p-4 rounded-xl">
-                        <div className="absolute top-[20%] left-[30%] w-[100px] h-[100px] border-2 border-[#4566A8] rounded-lg bg-[#4566A8]/10 flex flex-col">
-                          <span className="bg-[#4566A8] text-white text-[10px] font-medium w-fit px-1.5 py-0.5 rounded-br-lg">
+                        <div className="absolute top-[20%] left-[30%] w-[100px] h-[100px] border-2 border-primary rounded-lg bg-primary/10 flex flex-col">
+                          <span className="bg-primary text-white text-xs font-medium w-fit px-1.5 py-0.5 rounded-br-lg">
                             99%
                           </span>
                         </div>
-                        <div className="absolute top-[40%] right-[20%] w-[120px] h-[120px] border-2 border-[#4566A8] rounded-lg bg-[#4566A8]/10 flex flex-col">
-                          <span className="bg-[#4566A8] text-white text-[10px] font-medium w-fit px-1.5 py-0.5 rounded-br-lg">
+                        <div className="absolute top-[40%] right-[20%] w-[120px] h-[120px] border-2 border-primary rounded-lg bg-primary/10 flex flex-col">
+                          <span className="bg-primary text-white text-xs font-medium w-fit px-1.5 py-0.5 rounded-br-lg">
                             97%
                           </span>
                         </div>
                         <div className="absolute bottom-[10%] left-[40%] w-[110px] h-[110px] border-2 border-rose-400 rounded-lg bg-rose-400/10 flex flex-col">
-                          <span className="bg-rose-500 text-white text-[10px] font-medium w-fit px-1.5 py-0.5 rounded-br-lg">
+                          <span className="bg-rose-500 text-white text-xs font-medium w-fit px-1.5 py-0.5 rounded-br-lg">
                             미등록
                           </span>
                         </div>
@@ -534,7 +534,7 @@ export default function AdminDeviceManagement() {
                     <button
                       onClick={simulateFaceRecognition}
                       disabled={testResult?.status === "scanning"}
-                      className="w-full bg-[#4566A8] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#3A5A99] transition-colors disabled:opacity-50 flex justify-center items-center gap-2"
+                      className="w-full bg-primary text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-primary-hover transition-colors disabled:opacity-50 flex justify-center items-center gap-2"
                     >
                       {testResult?.status === "scanning" ? (
                         <RefreshCw
@@ -556,7 +556,7 @@ export default function AdminDeviceManagement() {
                       >
                         <div className="flex items-center gap-2 pb-2.5 border-b border-zinc-200">
                           <ShieldCheck
-                            className="w-4 h-4 text-[#2B4170]"
+                            className="w-4 h-4 text-primary-dark"
                             strokeWidth={1.5}
                           />
                           <span className="text-sm font-medium text-zinc-700">
@@ -590,8 +590,8 @@ export default function AdminDeviceManagement() {
                           </div>
                         </div>
                         <div className="pt-2 border-t border-zinc-200">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#4566A8]/10 text-[#2B4170]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#4566A8]"></span>
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-primary/10 text-primary-dark">
+                            <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
                             정상 작동
                           </span>
                         </div>

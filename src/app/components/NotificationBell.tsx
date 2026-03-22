@@ -143,8 +143,8 @@ export function NotificationBell({ role }: NotificationBellProps) {
         );
       case "success":
         return (
-          <div className="w-8 h-8 rounded-lg bg-[#4566A8]/10 flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-4 h-4 text-[#2B4170]" strokeWidth={1.5} />
+          <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-4 h-4 text-primary-dark" strokeWidth={1.5} />
           </div>
         );
     }
@@ -158,7 +158,7 @@ export function NotificationBell({ role }: NotificationBellProps) {
       >
         <Bell className="w-[18px] h-[18px] text-zinc-500" strokeWidth={1.5} />
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 w-4 h-4 flex items-center justify-center bg-rose-500 text-white text-[10px] font-semibold rounded-full ring-2 ring-white">
+          <span className="absolute top-1 right-1 w-4 h-4 flex items-center justify-center bg-rose-500 text-white text-xs font-semibold rounded-full ring-2 ring-white">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
@@ -225,7 +225,7 @@ export function NotificationBell({ role }: NotificationBellProps) {
                           </p>
                         </div>
                         {!notification.isRead && (
-                          <div className="w-2 h-2 rounded-full bg-[#4566A8] self-center shrink-0" />
+                          <div className="w-2 h-2 rounded-full bg-primary self-center shrink-0" />
                         )}
                       </div>
                     </div>
@@ -237,7 +237,7 @@ export function NotificationBell({ role }: NotificationBellProps) {
             {/* Footer */}
             <button
               onClick={viewAll}
-              className="w-full px-5 py-3 border-t border-zinc-100 text-sm font-medium text-[#2B4170] hover:bg-[#4566A8]/10/50 transition-colors flex items-center justify-center gap-1.5 group"
+              className="w-full px-5 py-3 border-t border-zinc-100 text-sm font-medium text-primary-dark hover:bg-primary/5 transition-colors flex items-center justify-center gap-1.5 group"
             >
               전체 알림 보기
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" strokeWidth={1.5} />

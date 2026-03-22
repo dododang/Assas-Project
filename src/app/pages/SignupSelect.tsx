@@ -18,12 +18,12 @@ export default function SignupSelect() {
         { icon: BarChart3, text: "실시간 출결 현황 및 통계 확인" },
       ],
       color: {
-        bg: "bg-[#4566A8]/10",
-        border: "border-[#4566A8]",
-        hoverBorder: "hover:border-[#4566A8]",
-        iconBg: "bg-[#4566A8]/20",
-        icon: "text-[#2B4170]",
-        badge: "bg-[#4566A8]",
+        bg: "bg-primary/10",
+        border: "border-primary",
+        hoverBorder: "hover:border-primary",
+        iconBg: "bg-primary/20",
+        icon: "text-primary-dark",
+        badge: "bg-primary",
         badgeText: "text-zinc-900",
         shadow: "hover:shadow-[0_8px_30px_-4px_rgba(197,216,59,0.15)]",
       },
@@ -53,7 +53,7 @@ export default function SignupSelect() {
   ];
 
   return (
-    <div className="min-h-[100dvh] bg-[#4566A8]/10 flex items-center justify-center p-3 sm:p-6">
+    <div className="min-h-[100dvh] bg-primary/10 dark:bg-[#09090b] flex items-center justify-center p-3 sm:p-6">
       <div className="w-full max-w-[520px] sm:max-w-[600px]">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -64,7 +64,7 @@ export default function SignupSelect() {
           {/* Header */}
           <div className="text-center">
             <div className="inline-flex items-center gap-2.5 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-[#4566A8] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
                 <GraduationCap className="w-5 h-5 text-zinc-900" strokeWidth={1.5} />
               </div>
               <span className="text-lg font-bold tracking-tight text-zinc-900">ASaaS</span>
@@ -93,7 +93,7 @@ export default function SignupSelect() {
                       <Icon className={`w-5 h-5 ${role.color.icon}`} strokeWidth={1.5} />
                     </div>
                     <div>
-                      <span className={`inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full ${role.color.badge} ${role.color.badgeText} mb-0.5`}>
+                      <span className={`inline-block text-xs font-semibold px-2 py-0.5 rounded-full ${role.color.badge} ${role.color.badgeText} mb-0.5`}>
                         {role.label}
                       </span>
                     </div>
@@ -125,7 +125,7 @@ export default function SignupSelect() {
 
           {/* Back to Login */}
           <div className="text-center">
-            <Link to="/login" className="text-sm text-zinc-400 hover:text-[#2B4170] transition-colors">
+            <Link to="/login" className="text-sm text-zinc-400 hover:text-primary-dark transition-colors">
               이미 계정이 있으신가요? 로그인
             </Link>
           </div>

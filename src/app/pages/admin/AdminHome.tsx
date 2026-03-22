@@ -15,21 +15,21 @@ export default function AdminHome() {
     { action: "Amazon Rekognition", detail: "API 호출 한도 80% 도달", time: "3시간 전", status: "error" },
   ];
 
-  const statusDot = { success: "bg-[#4566A8]", warning: "bg-amber-500", error: "bg-rose-500" };
-  const statusBg = { success: "bg-[#4566A8]/10", warning: "bg-amber-50", error: "bg-rose-50" };
-  const statusText = { success: "text-[#2B4170]", warning: "text-amber-700", error: "text-rose-700" };
+  const statusDot = { success: "bg-primary", warning: "bg-amber-500", error: "bg-rose-500" };
+  const statusBg = { success: "bg-primary/10", warning: "bg-amber-50", error: "bg-rose-50" };
+  const statusText = { success: "text-primary-dark", warning: "text-amber-700", error: "text-rose-700" };
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-900">시스템 개요</h1>
+          <h1 className="text-3xl font-bold text-zinc-900">시스템 개요</h1>
           <p className="text-sm text-zinc-400 mt-1">전체 시스템 상태 및 현황</p>
         </div>
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#4566A8]/10 border border-[#4566A8]/20">
-          <Wifi className="w-3.5 h-3.5 text-[#4566A8]" strokeWidth={1.5} />
-          <span className="text-xs font-medium text-[#2B4170]">네트워크 안정 (12ms)</span>
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/20">
+          <Wifi className="w-3.5 h-3.5 text-primary" strokeWidth={1.5} />
+          <span className="text-xs font-medium text-primary-dark">네트워크 안정 (12ms)</span>
         </div>
       </div>
 
@@ -52,7 +52,7 @@ export default function AdminHome() {
             </div>
             {stat.label === "평균 출석률" && (
               <div className="mt-3 w-full bg-zinc-100 rounded-full h-1.5 overflow-hidden">
-                <div className="bg-[#4566A8] h-full rounded-full" style={{ width: `${stats.avgAttendance}%` }} />
+                <div className="bg-primary h-full rounded-full" style={{ width: `${stats.avgAttendance}%` }} />
               </div>
             )}
           </div>
@@ -69,8 +69,8 @@ export default function AdminHome() {
               <h2 className="text-base font-semibold text-zinc-900">시스템 로그</h2>
             </div>
             <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4566A8] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#4566A8]" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary" />
             </span>
           </div>
           <div className="divide-y divide-zinc-50">

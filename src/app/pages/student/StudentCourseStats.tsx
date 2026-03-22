@@ -1,4 +1,5 @@
 import { useParams, useNavigate } from "react-router";
+import { useEffect } from "react";
 import { motion } from "motion/react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { ArrowLeft, BookOpen, AlertTriangle, XCircle, CheckCircle2 } from "lucide-react";
@@ -34,6 +35,10 @@ export default function StudentCourseStats() {
   const { courseId } = useParams<{ courseId: string }>();
   const navigate = useNavigate();
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [courseId]);
+
   const courseName = courseId ? decodeURIComponent(courseId) : "데이터베이스";
   const data = courseWeeklyData[courseName] || courseWeeklyData["default"];
   const summary = courseSummaryData[courseName] || courseSummaryData["default"];
@@ -42,7 +47,7 @@ export default function StudentCourseStats() {
     switch (type) {
       case "att":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#4566A8]/10 text-[#2B4170]">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-primary/10 text-primary-dark">
             <CheckCircle2 strokeWidth={1.5} className="w-3.5 h-3.5" />
             출석
           </span>
@@ -71,13 +76,13 @@ export default function StudentCourseStats() {
   };
 
   const chartData = [
-    { name: "출석", value: summary.att, fill: "#4566A8" },
+    { name: "출석", value: summary.att, fill: "var(--primary)" },
     { name: "지각", value: summary.late, fill: "#f59e0b" },
     { name: "결석", value: summary.abs, fill: "#f43f5e" },
   ];
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
+    <div className="space-y-8">
       {/* Header */}
       <div>
         <button
@@ -87,8 +92,8 @@ export default function StudentCourseStats() {
           <ArrowLeft strokeWidth={1.5} className="w-4 h-4" /> 목록으로
         </button>
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-[#4566A8]/10">
-            <BookOpen strokeWidth={1.5} className="w-6 h-6 text-[#2B4170]" />
+          <div className="p-2.5 rounded-xl bg-primary/10">
+            <BookOpen strokeWidth={1.5} className="w-6 h-6 text-primary-dark" />
           </div>
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-zinc-900">{courseName}</h1>
@@ -112,10 +117,10 @@ export default function StudentCourseStats() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 100, damping: 20, delay: 0.06 }}
-          className="sm:col-span-1 lg:col-span-3 bg-white rounded-xl border border-[#4566A8]/30 shadow-[0_2px_12px_-4px_rgba(5,150,105,0.08)] p-5 flex flex-col items-center justify-center"
+          className="sm:col-span-1 lg:col-span-3 bg-white rounded-xl border border-primary/30 shadow-[0_2px_12px_-4px_rgba(5,150,105,0.08)] p-5 flex flex-col items-center justify-center"
         >
-          <p className="text-xs text-[#2B4170] mb-1">출석</p>
-          <p className="text-3xl font-bold text-[#2B4170] tracking-tight">{summary.att}<span className="text-sm text-[#2B4170] ml-0.5">회</span></p>
+          <p className="text-xs text-primary-dark mb-1">출석</p>
+          <p className="text-3xl font-bold text-primary-dark tracking-tight">{summary.att}<span className="text-sm text-primary-dark ml-0.5">회</span></p>
         </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 12 }}

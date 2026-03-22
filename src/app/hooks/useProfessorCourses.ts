@@ -12,6 +12,7 @@ const KIM_COURSES = [
   { id: 1, name: "데이터베이스", students: 45, schedule: "월 09:00-10:30", room: "공학관 301" },
   { id: 2, name: "인공지능", students: 38, schedule: "월 13:00-14:30", room: "공학관 405" },
   { id: 3, name: "컴퓨터네트워크", students: 42, schedule: "화 10:00-11:30", room: "IT관 201" },
+  { id: 4, name: "C프로그래밍1", students: 55, schedule: "목 14:00-16:00", room: "공학관 203" },
 ];
 
 const LEE_COURSES = [

@@ -13,7 +13,6 @@ import Footer from "../../components/layout/Footer";
 
 const navItems = [
   { name: "홈", href: "/student" },
-  { name: "시간표", href: "/student/timetable" },
   { name: "내 강의", href: "/student/courses" },
   { name: "출석 현황", href: "/student/stats" },
   { name: "공결 신청", href: "/student/absence-request" },
@@ -28,12 +27,13 @@ export default function StudentDashboard() {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-[100dvh] bg-white">
+    <div className="flex flex-col min-h-[100dvh] bg-white dark:bg-[#09090b]">
       <TopNav
         role="student"
         navItems={navItems}
         userName={user?.user_metadata?.name || "학생"}
         userDepartment={user?.department || ""}
+        profileImage="/mypage/마이페이지 정면.png"
       />
       <main className="flex-1 pt-14">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">

@@ -124,7 +124,7 @@ export default function NotificationsPage({ role }: { role: "student" | "profess
   const typeConfig = {
     info: { icon: Info, bg: "bg-sky-50", text: "text-sky-600", border: "border-l-sky-400" },
     warning: { icon: AlertTriangle, bg: "bg-amber-50", text: "text-amber-600", border: "border-l-amber-400" },
-    success: { icon: CheckCircle2, bg: "bg-[#4566A8]/10", text: "text-[#2B4170]", border: "border-l-[#4566A8]" },
+    success: { icon: CheckCircle2, bg: "bg-primary/10", text: "text-primary-dark", border: "border-l-primary" },
   };
 
   return (
@@ -145,8 +145,8 @@ export default function NotificationsPage({ role }: { role: "student" | "profess
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="bg-[#4566A8]/10 p-2.5 rounded-xl">
-              <Bell className="w-6 h-6 text-[#2B4170]" strokeWidth={1.5} />
+            <div className="bg-primary/10 p-2.5 rounded-xl">
+              <Bell className="w-6 h-6 text-primary-dark" strokeWidth={1.5} />
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900">전체 알림</h1>
@@ -182,7 +182,7 @@ export default function NotificationsPage({ role }: { role: "student" | "profess
         <div className="px-4 sm:px-6 py-3 sm:py-4 border-b border-zinc-100 flex justify-between items-center">
           <h2 className="text-sm font-semibold text-zinc-700">알림 히스토리</h2>
           {unreadCount > 0 && (
-            <span className="text-xs font-medium text-[#2B4170] bg-[#4566A8]/10 px-2.5 py-1 rounded-full">
+            <span className="text-xs font-medium text-primary-dark bg-primary/10 px-2.5 py-1 rounded-full">
               {unreadCount}개 읽지 않음
             </span>
           )}
@@ -231,7 +231,7 @@ export default function NotificationsPage({ role }: { role: "student" | "profess
                         <div className="flex items-center gap-2 mb-0.5">
                           <h3 className="text-sm font-semibold text-zinc-800 truncate">{notification.title}</h3>
                           {!notification.isRead && (
-                            <span className="flex-shrink-0 w-2 h-2 bg-[#4566A8] rounded-full" />
+                            <span className="flex-shrink-0 w-2 h-2 bg-primary rounded-full" />
                           )}
                         </div>
                         <p className="text-sm text-zinc-500 leading-relaxed">{notification.message}</p>

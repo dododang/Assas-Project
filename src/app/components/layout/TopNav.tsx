@@ -1,8 +1,10 @@
 import { Link, useLocation, useNavigate } from "react-router";
 import { useState } from "react";
-import { LogOut, Bell, Menu, X } from "lucide-react";
+import { LogOut, Bell, Menu, X, User as UserIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { NotificationBell } from "../NotificationBell";
+import { useAuth } from "../../hooks/useAuth";
+import ThemeToggle from "../ThemeToggle";
 
 interface NavItem {
   name: string;
@@ -14,16 +16,18 @@ interface TopNavProps {
   navItems: NavItem[];
   userName: string;
   userDepartment?: string;
+  profileImage?: string;
 }
 
-export default function TopNav({ role, navItems, userName, userDepartment }: TopNavProps) {
+export default function TopNav({ role, navItems, userName, userDepartment, profileImage }: TopNavProps) {
   const location = useLocation();
   const navigate = useNavigate();
+  const { logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLogout = () => {
-    localStorage.removeItem("DEMO_MODE");
-    navigate("/");
+    logout();
+    navigate("/login");
   };
 
   const isActive = (href: string) => {
@@ -56,7 +60,7 @@ export default function TopNav({ role, navItems, userName, userDepartment }: Top
                     {isActive(item.href) && (
                       <motion.div
                         layoutId={`${role}-nav-indicator`}
-                        className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#4566A8]"
+                        className="absolute bottom-0 left-3 right-3 h-[2px] bg-primary"
                         transition={{ type: "spring", stiffness: 300, damping: 30 }}
                       />
                     )}
@@ -66,16 +70,30 @@ export default function TopNav({ role, navItems, userName, userDepartment }: Top
             </div>
 
             {/* Right: Actions */}
-            <div className="hidden md:flex items-center gap-4">
+            <div className="hidden md:flex items-center gap-3">
+              <ThemeToggle />
               <button
                 onClick={handleLogout}
-                className="flex items-center gap-1.5 text-sm text-[#4566A8] hover:text-[#3A5A99] font-medium transition-colors"
+                className="flex items-center gap-1.5 text-sm text-primary hover:text-primary-hover font-medium transition-colors"
               >
                 <LogOut className="w-4 h-4" strokeWidth={1.5} />
                 <span>로그아웃</span>
               </button>
               <NotificationBell role={role} />
-              <div className="flex items-center gap-2 pl-2 border-l border-zinc-200">
+              <div className="flex items-center gap-2.5 pl-2 border-l border-zinc-200">
+                {profileImage ? (
+                  <img
+                    src={profileImage}
+                    alt={userName}
+                    className="w-9 h-9 rounded-full object-cover border border-zinc-200"
+                    width={36}
+                    height={36}
+                  />
+                ) : (
+                  <div className="w-9 h-9 rounded-full bg-zinc-100 border border-zinc-200 flex items-center justify-center">
+                    <UserIcon className="w-4 h-4 text-zinc-400" strokeWidth={1.5} />
+                  </div>
+                )}
                 <div className="text-right">
                   <p className="text-sm font-medium text-zinc-900 leading-tight">{userName}</p>
                   {userDepartment && (
@@ -85,8 +103,9 @@ export default function TopNav({ role, navItems, userName, userDepartment }: Top
               </div>
             </div>
 
-            {/* Mobile: Notification + Hamburger */}
+            {/* Mobile: Theme + Notification + Hamburger */}
             <div className="flex md:hidden items-center gap-2">
+              <ThemeToggle />
               <NotificationBell role={role} />
               <button
                 className="w-9 h-9 rounded-lg hover:bg-zinc-100 flex items-center justify-center transition-colors"
@@ -138,15 +157,30 @@ export default function TopNav({ role, navItems, userName, userDepartment }: Top
                 ))}
                 <div className="border-t border-zinc-100 mt-2 pt-2">
                   <div className="px-4 py-2 flex items-center justify-between">
-                    <div>
-                      <p className="text-sm font-medium text-zinc-900">{userName}</p>
-                      {userDepartment && (
-                        <p className="text-xs text-zinc-500">{userDepartment}</p>
+                    <div className="flex items-center gap-2.5">
+                      {profileImage ? (
+                        <img
+                          src={profileImage}
+                          alt={userName}
+                          className="w-9 h-9 rounded-full object-cover border border-zinc-200"
+                          width={36}
+                          height={36}
+                        />
+                      ) : (
+                        <div className="w-9 h-9 rounded-full bg-zinc-100 border border-zinc-200 flex items-center justify-center">
+                          <UserIcon className="w-4 h-4 text-zinc-400" strokeWidth={1.5} />
+                        </div>
                       )}
+                      <div>
+                        <p className="text-sm font-medium text-zinc-900">{userName}</p>
+                        {userDepartment && (
+                          <p className="text-xs text-zinc-500">{userDepartment}</p>
+                        )}
+                      </div>
                     </div>
                     <button
                       onClick={handleLogout}
-                      className="text-sm text-[#4566A8] hover:text-[#3A5A99] font-medium"
+                      className="text-sm text-primary hover:text-primary-hover font-medium"
                     >
                       로그아웃
                     </button>

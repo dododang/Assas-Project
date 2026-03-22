@@ -126,7 +126,7 @@ export default function ProfessorMonitoring() {
               type="date"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="rounded-xl border border-zinc-200 bg-white p-3 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] w-full sm:w-48"
+              className="rounded-xl border border-zinc-200 bg-white p-3 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary w-full sm:w-48"
             />
           </div>
 
@@ -135,7 +135,7 @@ export default function ProfessorMonitoring() {
             <select
               value={selectedCourse}
               onChange={(e) => setSelectedCourse(e.target.value)}
-              className="rounded-xl border border-zinc-200 bg-white p-3 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] appearance-none cursor-pointer w-full sm:w-48"
+              className="rounded-xl border border-zinc-200 bg-white p-3 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary appearance-none cursor-pointer w-full sm:w-48"
             >
               {courses.map((course) => (
                 <option key={course.id} value={course.name}>{course.name}</option>
@@ -164,9 +164,9 @@ export default function ProfessorMonitoring() {
                </div>
 
                <div className="space-y-2">
-                 <div className="flex justify-between items-center bg-[#4566A8]/10 p-3 rounded-xl text-sm font-medium">
-                   <span className="text-[#2B4170]">출석</span>
-                   <span className="text-[#2B4170] font-semibold">{presentCount}명</span>
+                 <div className="flex justify-between items-center bg-primary/10 p-3 rounded-xl text-sm font-medium">
+                   <span className="text-primary-dark">출석</span>
+                   <span className="text-primary-dark font-semibold">{presentCount}명</span>
                  </div>
                  <div className="flex justify-between items-center bg-amber-50 p-3 rounded-xl text-sm font-medium">
                    <span className="text-amber-700">지각</span>
@@ -185,7 +185,7 @@ export default function ProfessorMonitoring() {
                  </div>
                  <div className="h-2 bg-zinc-100 rounded-full overflow-hidden">
                    <motion.div
-                     className="h-full bg-[#4566A8] rounded-full"
+                     className="h-full bg-primary rounded-full"
                      initial={{ width: 0 }}
                      animate={{ width: `${avgRetention}%` }}
                      transition={{ duration: 1, ease: "easeOut" }}
@@ -193,7 +193,7 @@ export default function ProfessorMonitoring() {
                  </div>
                </div>
 
-               <button className="w-full bg-[#4566A8] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#3A5A99] transition-colors flex items-center justify-center gap-2 mt-2">
+               <button className="w-full bg-primary text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-primary-hover transition-colors flex items-center justify-center gap-2 mt-2">
                  <Download className="w-4 h-4" strokeWidth={1.5} />
                  CSV 내보내기
                </button>
@@ -228,18 +228,18 @@ export default function ProfessorMonitoring() {
                     >
                       {/* Card Header */}
                       <div className={`px-4 py-2.5 flex justify-between items-center ${
-                        student.status === "출석" ? "bg-[#4566A8]/10 border-b border-[#4566A8]/30" :
+                        student.status === "출석" ? "bg-primary/10 border-b border-primary/30" :
                         student.status === "지각" ? "bg-amber-50 border-b border-amber-100" :
                         "bg-rose-50 border-b border-rose-100"
                       }`}>
                         <span className={`text-xs font-medium ${
-                          student.status === "출석" ? "text-[#2B4170]" :
+                          student.status === "출석" ? "text-primary-dark" :
                           student.status === "지각" ? "text-amber-700" :
                           "text-rose-700"
                         }`}>
                           {student.status}
                         </span>
-                        {student.status === "출석" && <CheckCircle2 className="w-4 h-4 text-[#2B4170]" strokeWidth={1.5} />}
+                        {student.status === "출석" && <CheckCircle2 className="w-4 h-4 text-primary-dark" strokeWidth={1.5} />}
                         {student.status === "지각" && <AlertCircle className="w-4 h-4 text-amber-500" strokeWidth={1.5} />}
                         {student.status === "결석" && <AlertTriangle className="w-4 h-4 text-rose-500" strokeWidth={1.5} />}
                       </div>
@@ -269,7 +269,7 @@ export default function ProfessorMonitoring() {
                             <div className="h-2 bg-zinc-200 rounded-full overflow-hidden">
                               <div
                                 className={`h-full rounded-full ${
-                                  student.retentionRate >= 90 ? "bg-[#4566A8]" :
+                                  student.retentionRate >= 90 ? "bg-primary" :
                                   student.retentionRate >= 75 ? "bg-amber-500" :
                                   "bg-rose-500"
                                 }`}

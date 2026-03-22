@@ -8,7 +8,7 @@ const timeSlots = [
 const days = ["월", "화", "수", "목", "금"];
 
 const courses = [
-  { name: "데이터베이스", professor: "김교수", room: "G301", day: 0, startTime: 9, duration: 2, color: "bg-[#4566A8]/10 text-[#2B4170] border-[#4566A8]" },
+  { name: "데이터베이스", professor: "김교수", room: "G301", day: 0, startTime: 9, duration: 2, color: "bg-primary/10 text-primary-dark border-primary" },
   { name: "알고리즘", professor: "이교수", room: "G405", day: 0, startTime: 13, duration: 2, color: "bg-amber-50 text-amber-700 border-amber-200" },
   { name: "웹프로그래밍", professor: "박교수", room: "IT201", day: 1, startTime: 10, duration: 2, color: "bg-sky-50 text-sky-700 border-sky-200" },
   { name: "운영체제", professor: "최교수", room: "G502", day: 2, startTime: 14, duration: 2, color: "bg-rose-50 text-rose-700 border-rose-200" },
@@ -17,7 +17,7 @@ const courses = [
 
 export default function StudentTimetable() {
   return (
-    <div className="min-h-[100dvh] bg-[#F8FAF9]">
+    <div className="min-h-[100dvh] bg-[#F8FAF9] dark:bg-[#09090b]">
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
         {/* Header */}
         <div>
@@ -29,7 +29,7 @@ export default function StudentTimetable() {
         <div className="bg-white rounded-xl border border-zinc-200  overflow-hidden">
           <div className="px-6 py-4 border-b border-zinc-100 flex items-center justify-between">
             <h2 className="text-lg font-semibold text-zinc-900 tracking-tight">2026학년도 1학기</h2>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#4566A8]/10 text-[#2B4170]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-primary/10 text-primary-dark">
               <Clock strokeWidth={1.5} className="w-3.5 h-3.5" />
               진행 중
             </span>
@@ -39,7 +39,7 @@ export default function StudentTimetable() {
             <div className="grid border-b border-zinc-100 bg-zinc-50/50" style={{ gridTemplateColumns: "28px repeat(5, 1fr)" }}>
               <div />
               {days.map((day) => (
-                <div key={day} className="text-center text-[10px] sm:text-xs font-medium text-zinc-400 py-1.5 sm:py-2.5">
+                <div key={day} className="text-center text-xs sm:text-xs font-medium text-zinc-400 py-1.5 sm:py-2.5">
                   {day}
                 </div>
               ))}
@@ -71,7 +71,7 @@ export default function StudentTimetable() {
                             }}
                           >
                             <div className="text-[9px] sm:text-xs font-semibold leading-tight truncate w-full">{course.name}</div>
-                            <div className="text-[7px] sm:text-[10px] opacity-60 truncate w-full">{course.room}</div>
+                            <div className="text-[7px] sm:text-xs opacity-60 truncate w-full">{course.room}</div>
                           </motion.div>
                         ))}
                     </div>

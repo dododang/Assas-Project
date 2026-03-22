@@ -26,6 +26,8 @@
   --switch-background: #CBD5E1;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
+  --primary-dark: #2B4170;
+  --primary-hover: #3A5A99;
   --ring: #4566A8;
   --chart-1: #4566A8;
   --chart-2: #0EA5E9;
@@ -44,40 +46,44 @@
 }
 
 .dark {
-  --background: #0C0C0E;
-  --foreground: #F4F4F5;
-  --card: #18181B;
-  --card-foreground: #F4F4F5;
-  --popover: #18181B;
-  --popover-foreground: #F4F4F5;
-  --primary: #34D399;
-  --primary-foreground: #052E16;
-  --secondary: #27272A;
-  --secondary-foreground: #E4E4E7;
-  --muted: #27272A;
-  --muted-foreground: #A1A1AA;
-  --accent: #27272A;
-  --accent-foreground: #6EE7B7;
-  --destructive: #FB7185;
-  --destructive-foreground: #18181B;
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --card: #18181b;
+  --card-foreground: #f4f4f5;
+  --popover: #18181b;
+  --popover-foreground: #f4f4f5;
+  --primary: #7B9FD4;
+  --primary-foreground: #ffffff;
+  --secondary: #27272a;
+  --secondary-foreground: #e4e4e7;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --accent: #1e2a3a;
+  --accent-foreground: #93b4e4;
+  --destructive: #fb7185;
+  --destructive-foreground: #18181b;
   --border: rgba(63, 63, 70, 0.5);
   --input: rgba(63, 63, 70, 0.5);
-  --ring: #34D399;
+  --input-background: #27272a;
+  --switch-background: #3f3f46;
+  --primary-dark: #4a6da8;
+  --primary-hover: #6b8ec4;
+  --ring: #7B9FD4;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --chart-1: #34D399;
+  --chart-1: #7B9FD4;
   --chart-2: #38BDF8;
   --chart-3: #FBBF24;
   --chart-4: #FB7185;
   --chart-5: #A78BFA;
-  --sidebar: #18181B;
-  --sidebar-foreground: #F4F4F5;
-  --sidebar-primary: #34D399;
-  --sidebar-primary-foreground: #052E16;
-  --sidebar-accent: #27272A;
-  --sidebar-accent-foreground: #6EE7B7;
+  --sidebar: #18181b;
+  --sidebar-foreground: #f4f4f5;
+  --sidebar-primary: #7B9FD4;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #27272a;
+  --sidebar-accent-foreground: #93b4e4;
   --sidebar-border: rgba(63, 63, 70, 0.5);
-  --sidebar-ring: #34D399;
+  --sidebar-ring: #7B9FD4;
 }
 
 @theme inline {
@@ -101,6 +107,8 @@
   --color-input: var(--input);
   --color-input-background: var(--input-background);
   --color-switch-background: var(--switch-background);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-hover: var(--primary-hover);
   --color-ring: var(--ring);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -133,6 +141,10 @@
 
   html {
     font-size: var(--font-size);
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   h1 {
@@ -179,6 +191,112 @@
     line-height: 1.5;
   }
 }
+
+/* ============================================
+   DARK MODE GLOBAL OVERRIDES
+   Handles hardcoded Tailwind colors (bg-white,
+   text-zinc-900, etc.) that don't use CSS vars.
+   ============================================ */
+
+/* --- Backgrounds --- */
+:is(.dark) .bg-white { background-color: #18181b !important; }
+:is(.dark) .bg-zinc-50 { background-color: #1f1f23 !important; }
+:is(.dark) .bg-zinc-100 { background-color: #27272a !important; }
+:is(.dark) .bg-zinc-200 { background-color: #3f3f46 !important; }
+
+/* Status backgrounds - subtle tints on dark */
+:is(.dark) .bg-rose-50 { background-color: rgba(244, 63, 94, 0.1) !important; }
+:is(.dark) .bg-amber-50 { background-color: rgba(245, 158, 11, 0.1) !important; }
+:is(.dark) .bg-sky-50 { background-color: rgba(14, 165, 233, 0.1) !important; }
+:is(.dark) .bg-rose-100 { background-color: rgba(244, 63, 94, 0.15) !important; }
+:is(.dark) .bg-amber-100 { background-color: rgba(245, 158, 11, 0.15) !important; }
+
+/* Hover backgrounds */
+:is(.dark) .hover\:bg-zinc-50:hover { background-color: #27272a !important; }
+:is(.dark) .hover\:bg-zinc-100:hover { background-color: #3f3f46 !important; }
+:is(.dark) .hover\:bg-zinc-200:hover { background-color: #52525b !important; }
+
+/* --- Text colors --- */
+:is(.dark) .text-zinc-900 { color: #f4f4f5 !important; }
+:is(.dark) .text-zinc-800 { color: #e4e4e7 !important; }
+:is(.dark) .text-zinc-700 { color: #d4d4d8 !important; }
+:is(.dark) .text-zinc-600 { color: #a1a1aa !important; }
+:is(.dark) .text-zinc-500 { color: #71717a !important; }
+
+/* Hover text */
+:is(.dark) .hover\:text-zinc-700:hover { color: #d4d4d8 !important; }
+:is(.dark) .hover\:text-zinc-600:hover { color: #a1a1aa !important; }
+:is(.dark) .hover\:text-zinc-900:hover { color: #f4f4f5 !important; }
+
+/* Placeholder */
+:is(.dark) .placeholder\:text-zinc-400::placeholder { color: #52525b !important; }
+:is(.dark) .placeholder\:text-zinc-300::placeholder { color: #52525b !important; }
+
+/* --- Borders --- */
+:is(.dark) .border-zinc-200 { border-color: #3f3f46 !important; }
+:is(.dark) .border-zinc-100 { border-color: #27272a !important; }
+:is(.dark) .border-zinc-300 { border-color: #52525b !important; }
+:is(.dark) .border-rose-100 { border-color: rgba(244, 63, 94, 0.2) !important; }
+:is(.dark) .border-amber-100 { border-color: rgba(245, 158, 11, 0.2) !important; }
+
+/* Hover borders */
+:is(.dark) .hover\:border-zinc-300:hover { border-color: #52525b !important; }
+
+/* Focus ring */
+:is(.dark) .focus\:border-primary:focus { border-color: #7B9FD4 !important; }
+
+/* --- Dividers --- */
+:is(.dark) .divide-zinc-50 > :not(:last-child) { border-color: #27272a !important; }
+:is(.dark) .divide-zinc-100 > :not(:last-child) { border-color: #27272a !important; }
+
+/* --- Border-dashed --- */
+:is(.dark) .border-dashed.border-zinc-200 { border-color: #3f3f46 !important; }
+
+/* --- Inputs & Forms --- */
+:is(.dark) input,
+:is(.dark) textarea,
+:is(.dark) select {
+  background-color: #1f1f23;
+  color: #f4f4f5;
+  border-color: #3f3f46;
+}
+
+:is(.dark) input:disabled,
+:is(.dark) textarea:disabled,
+:is(.dark) select:disabled {
+  background-color: #27272a;
+  color: #71717a;
+}
+
+/* --- Shadows (reduce in dark mode) --- */
+:is(.dark) .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.3) !important; }
+:is(.dark) .shadow-md { box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important; }
+:is(.dark) .shadow-lg { box-shadow: 0 10px 15px rgba(0,0,0,0.3) !important; }
+:is(.dark) .shadow-xl { box-shadow: 0 20px 25px rgba(0,0,0,0.4) !important; }
+:is(.dark) .hover\:shadow-md:hover { box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important; }
+
+/* --- Backdrop for modals --- */
+:is(.dark) .bg-zinc-900\/30 { background-color: rgba(0, 0, 0, 0.5) !important; }
+
+/* --- Table row hover --- */
+:is(.dark) .hover\:bg-zinc-50\/50:hover { background-color: rgba(39, 39, 42, 0.5) !important; }
+
+/* --- Progress bar backgrounds --- */
+:is(.dark) .bg-zinc-100.rounded-full,
+:is(.dark) .bg-zinc-100.h-1\.5,
+:is(.dark) .bg-zinc-100.h-2 { background-color: #3f3f46 !important; }
+
+/* --- Scrollbar (both modes for consistent width) --- */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+:is(.dark) ::-webkit-scrollbar-track { background: #18181b; }
+:is(.dark) ::-webkit-scrollbar-thumb { background: #3f3f46; }
+:is(.dark) ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+
+/* Prevent layout shift from scrollbar */
+html { scrollbar-gutter: stable; }
 
 /* Floating Shape Animations */
 @keyframes float1 {

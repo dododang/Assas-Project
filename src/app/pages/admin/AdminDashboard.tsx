@@ -12,8 +12,8 @@ const navItems = [
   { name: "시스템 개요", href: "/admin" },
   { name: "장비 관리", href: "/admin/devices" },
   { name: "강의 관리", href: "/admin/courses" },
-  { name: "학생 데이터", href: "/admin/students" },
-  { name: "교수 권한", href: "/admin/professors" },
+  { name: "학생 관리", href: "/admin/students" },
+  { name: "교수 관리", href: "/admin/professors" },
 ];
 
 export default function AdminDashboard() {
@@ -24,7 +24,7 @@ export default function AdminDashboard() {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-[100dvh] bg-white">
+    <div className="flex flex-col min-h-[100dvh] bg-white dark:bg-[#09090b]">
       <TopNav
         role="admin"
         navItems={navItems}

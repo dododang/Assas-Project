@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { Play, Square, Camera, Users, Clock, AlertTriangle, RefreshCcw, BookOpen } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/card";
+import { ScrollableCardList } from "../../components/ScrollableCardList";
 import { Button } from "../../components/ui/button";
 import { Badge } from "../../components/ui/badge";
 import { useRaspberryPiSimulator } from "../../hooks/useRaspberryPiSimulator";
@@ -75,7 +76,7 @@ export default function ProfessorClassControl() {
       </div>
 
       {/* Course Selection */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <ScrollableCardList>
         {courses.map((course) => (
           <motion.div
             key={course.id}
@@ -85,14 +86,14 @@ export default function ProfessorClassControl() {
             onClick={() => {
               if (!isActive) setSelectedCourse(course);
             }}
-            className={`bg-white rounded-xl border overflow-hidden p-5 transition-all
+            className={`bg-white rounded-xl border overflow-hidden p-5 transition-all min-w-[80%] sm:min-w-[calc(50%-8px)] lg:min-w-[calc(25%-12px)] flex-shrink-0
               ${isActive ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}
               ${selectedCourse.id === course.id
-                ? 'border-[#4566A8] ring-2 ring-[#4566A8]/30'
+                ? 'border-primary ring-2 ring-primary/30'
                 : 'border-zinc-200  hover:border-zinc-300'}`}
           >
             <div className="flex items-start gap-3 mb-3">
-              <div className={`p-2 rounded-xl shrink-0 ${selectedCourse.id === course.id ? 'bg-[#4566A8]/10 text-[#2B4170]' : 'bg-zinc-100 text-zinc-500'}`}>
+              <div className={`p-2 rounded-xl shrink-0 ${selectedCourse.id === course.id ? 'bg-primary/10 text-primary-dark' : 'bg-zinc-100 text-zinc-500'}`}>
                 <BookOpen className="w-4 h-4" strokeWidth={1.5} />
               </div>
               <h2 className="text-base font-semibold text-zinc-900">{course.name}</h2>
@@ -108,7 +109,7 @@ export default function ProfessorClassControl() {
             </div>
           </motion.div>
         ))}
-      </div>
+      </ScrollableCardList>
 
       {/* Class Control Panel */}
       <div className="grid lg:grid-cols-2 gap-6">
@@ -131,8 +132,8 @@ export default function ProfessorClassControl() {
                   </>
                 ) : (
                   <>
-                    <RefreshCcw className="w-12 h-12 text-[#2B4170] mb-3 animate-spin-slow" strokeWidth={1.5} />
-                    <p className="text-[#2B4170] font-semibold text-lg relative z-10">데이터 수신 중...</p>
+                    <RefreshCcw className="w-12 h-12 text-primary-dark mb-3 animate-spin-slow" strokeWidth={1.5} />
+                    <p className="text-primary-dark font-semibold text-lg relative z-10">데이터 수신 중...</p>
                     <p className="text-zinc-400 text-xs mt-1 font-mono relative z-10">마지막 스캔: {lastCaptureTime?.toLocaleTimeString()}</p>
 
                     <div className="absolute top-3 left-3">
@@ -147,7 +148,7 @@ export default function ProfessorClassControl() {
 
               <div className="flex gap-3">
                 {!isActive ? (
-                  <Button onClick={startSimulation} className="flex-1 bg-[#4566A8] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#3A5A99] h-12">
+                  <Button onClick={startSimulation} className="flex-1 bg-primary text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-primary-hover h-12">
                     <Play className="w-4 h-4 mr-2 fill-current" />
                     모니터링 시작
                   </Button>
@@ -169,13 +170,13 @@ export default function ProfessorClassControl() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={spring}
-                  className="p-4 bg-[#4566A8]/10 rounded-xl border border-[#4566A8]/30"
+                  className="p-4 bg-primary/10 rounded-xl border border-primary/30"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-medium text-[#2B4170]">진행 시간</span>
-                    <span className="text-2xl font-bold text-[#2B4170] tracking-tight font-mono">{formatTime(elapsedTime)}</span>
+                    <span className="text-xs font-medium text-primary-dark">진행 시간</span>
+                    <span className="text-2xl font-bold text-primary-dark tracking-tight font-mono">{formatTime(elapsedTime)}</span>
                   </div>
-                  <div className="text-xs text-[#2B4170] font-medium">
+                  <div className="text-xs text-primary-dark font-medium">
                     센서 수신 간격: 매 2분 (데모: 5초)
                   </div>
                 </motion.div>
@@ -203,7 +204,7 @@ export default function ProfessorClassControl() {
                 </div>
                 <div className="h-2 bg-zinc-100 rounded-full overflow-hidden">
                   <motion.div
-                    className="h-full bg-[#4566A8] rounded-full"
+                    className="h-full bg-primary rounded-full"
                     initial={{ width: 0 }}
                     animate={{ width: `${(attendanceData.present / attendanceData.total) * 100}%` }}
                     transition={{ duration: 0.5 }}
@@ -212,9 +213,9 @@ export default function ProfessorClassControl() {
               </div>
 
               <div className="grid grid-cols-3 gap-3">
-                <div className="p-4 bg-[#4566A8]/10 rounded-xl text-center border border-[#4566A8]/30">
-                  <p className="text-3xl font-bold text-[#2B4170]">{attendanceData.present}</p>
-                  <p className="text-xs font-medium text-[#2B4170] mt-1">현재 착석</p>
+                <div className="p-4 bg-primary/10 rounded-xl text-center border border-primary/30">
+                  <p className="text-3xl font-bold text-primary-dark">{attendanceData.present}</p>
+                  <p className="text-xs font-medium text-primary-dark mt-1">현재 착석</p>
                 </div>
                 <div className="p-4 bg-rose-50 rounded-xl text-center border border-rose-100">
                   <p className="text-3xl font-bold text-rose-700">{attendanceData.away}</p>
@@ -263,19 +264,19 @@ export default function ProfessorClassControl() {
         <CardContent className="p-6">
           <div className="space-y-4 text-sm text-zinc-700">
             <p className="flex items-start gap-3">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#4566A8]/10 text-[#2B4170] text-xs font-semibold shrink-0 mt-0.5">01</span>
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-primary/10 text-primary-dark text-xs font-semibold shrink-0 mt-0.5">01</span>
               <span><strong className="text-zinc-900">모니터링 시작</strong> 버튼을 누르면 서버가 라즈베리파이 센서의 웹훅을 대기하기 시작합니다.</span>
             </p>
             <p className="flex items-start gap-3">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#4566A8]/10 text-[#2B4170] text-xs font-semibold shrink-0 mt-0.5">02</span>
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-primary/10 text-primary-dark text-xs font-semibold shrink-0 mt-0.5">02</span>
               <span>라즈베리파이는 2분 주기로 교탁 앞 카메라를 통해 전체 학생을 촬영하고, AWS Rekognition으로 얼굴을 검출합니다.</span>
             </p>
             <p className="flex items-start gap-3">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#4566A8]/10 text-[#2B4170] text-xs font-semibold shrink-0 mt-0.5">03</span>
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-primary/10 text-primary-dark text-xs font-semibold shrink-0 mt-0.5">03</span>
               <span>얼굴 매칭 결과(착석 여부)만 백엔드로 전송되며, 이 페이지에서 실시간으로 렌더링됩니다.</span>
             </p>
             <p className="flex items-start gap-3">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#4566A8]/10 text-[#2B4170] text-xs font-semibold shrink-0 mt-0.5">04</span>
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-primary/10 text-primary-dark text-xs font-semibold shrink-0 mt-0.5">04</span>
               <span><strong className="text-zinc-900">모니터링 종료</strong> 시, 총 강의 시간 중 카메라에 잡힌 비율(체류율)을 계산하여 출석/지각/결석이 최종 확정됩니다.</span>
             </p>
           </div>

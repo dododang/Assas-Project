@@ -131,7 +131,7 @@ export default function ProfessorSignup() {
   const inputErrorClass = "w-full rounded-xl border border-rose-300 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-rose-200 focus:border-rose-300 transition-all placeholder:text-zinc-300";
 
   return (
-    <div className="min-h-[100dvh] bg-[#F8FAF9] py-8 sm:py-12 px-4 sm:px-6 flex flex-col items-center justify-start">
+    <div className="min-h-[100dvh] bg-[#F8FAF9] dark:bg-[#09090b] py-8 sm:py-12 px-4 sm:px-6 flex flex-col items-center justify-start">
 
       <div className="max-w-xl w-full mx-auto mt-8">
 

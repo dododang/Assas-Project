@@ -1,62 +1,33 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Users, Plus, Search, Edit, Trash2, Download } from "lucide-react";
+import { Users, Plus, Download } from "lucide-react";
 import * as XLSX from "xlsx";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "../../components/ui/dialog";
 import { toast } from "sonner";
-import { Label } from "../../components/ui/label";
+import { SearchInput } from "../../components/SearchInput";
+import { FormInput } from "../../components/FormInput";
+import { AdminStudentTable } from "./AdminStudentTable";
 
 const spring = { type: "spring", stiffness: 100, damping: 20 };
 
 const studentsData = [
-  {
-    id: 1,
-    studentId: "20240101",
-    name: "김철수",
-    email: "kim@university.ac.kr",
-    dept: "컴퓨터공학과",
-    grade: 3,
-  },
-  {
-    id: 2,
-    studentId: "20240102",
-    name: "이영희",
-    email: "lee@university.ac.kr",
-    dept: "컴퓨터공학과",
-    grade: 3,
-  },
-  {
-    id: 3,
-    studentId: "20240103",
-    name: "박민수",
-    email: "park@university.ac.kr",
-    dept: "전자공학과",
-    grade: 2,
-  },
-  {
-    id: 4,
-    studentId: "20240104",
-    name: "정수진",
-    email: "jung@university.ac.kr",
-    dept: "기계공학과",
-    grade: 4,
-  },
+  { id: 1, studentId: "20240101", name: "김철수", email: "kim@university.ac.kr", dept: "컴퓨터공학과", grade: 3 },
+  { id: 2, studentId: "20240102", name: "이영희", email: "lee@university.ac.kr", dept: "컴퓨터공학과", grade: 3 },
+  { id: 3, studentId: "20240103", name: "박민수", email: "park@university.ac.kr", dept: "전자공학과", grade: 2 },
+  { id: 4, studentId: "20240104", name: "정수진", email: "jung@university.ac.kr", dept: "기계공학과", grade: 4 },
 ];
 
 export default function AdminStudentManagement() {
   const [students, setStudents] = useState(studentsData);
   const [searchQuery, setSearchQuery] = useState("");
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
-  const [editingStudent, setEditingStudent] = useState<
-    (typeof studentsData)[0] | null
-  >(null);
+  const [editingStudent, setEditingStudent] = useState<(typeof studentsData)[0] | null>(null);
 
   const [studentId, setStudentId] = useState("");
   const [name, setName] = useState("");
@@ -72,22 +43,20 @@ export default function AdminStudentManagement() {
       s.dept.includes(searchQuery),
   );
 
+  const resetForm = () => {
+    setStudentId("");
+    setName("");
+    setEmail("");
+    setDept("");
+    setGrade("");
+  };
+
   const handleAdd = () => {
     if (!studentId || !name || !email || !dept || !grade) {
       toast.error("모든 필드를 입력해주세요");
       return;
     }
-
-    const newStudent = {
-      id: students.length + 1,
-      studentId,
-      name,
-      email,
-      dept,
-      grade: parseInt(grade),
-    };
-
-    setStudents([...students, newStudent]);
+    setStudents([...students, { id: students.length + 1, studentId, name, email, dept, grade: parseInt(grade) }]);
     toast.success("학생이 추가되었습니다");
     resetForm();
     setIsAddDialogOpen(false);
@@ -104,14 +73,9 @@ export default function AdminStudentManagement() {
 
   const handleUpdate = () => {
     if (!editingStudent) return;
-
-    setStudents(
-      students.map((s) =>
-        s.id === editingStudent.id
-          ? { ...s, studentId, name, email, dept, grade: parseInt(grade) }
-          : s,
-      ),
-    );
+    setStudents(students.map((s) =>
+      s.id === editingStudent.id ? { ...s, studentId, name, email, dept, grade: parseInt(grade) } : s,
+    ));
     toast.success("학생 정보가 수정되었습니다");
     resetForm();
     setEditingStudent(null);
@@ -124,34 +88,24 @@ export default function AdminStudentManagement() {
     }
   };
 
-  const resetForm = () => {
-    setStudentId("");
-    setName("");
-    setEmail("");
-    setDept("");
-    setGrade("");
-  };
-
   const handleExportToExcel = () => {
     if (filteredStudents.length === 0) {
       toast.error("내보낼 데이터가 없습니다.");
       return;
     }
-
     const exportData = filteredStudents.map((s) => ({
-      학번: s.studentId,
-      이름: s.name,
-      이메일: s.email,
-      학과: s.dept,
-      학년: s.grade,
+      학번: s.studentId, 이름: s.name, 이메일: s.email, 학과: s.dept, 학년: s.grade,
     }));
-
     const worksheet = XLSX.utils.json_to_sheet(exportData);
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, "학생 목록");
     XLSX.writeFile(workbook, "학생목록_내보내기.xlsx");
-
     toast.success("엑셀 파일이 다운로드되었습니다.");
+  };
+
+  const handleFormChange = (field: string, value: string) => {
+    const setters: Record<string, (v: string) => void> = { studentId: setStudentId, name: setName, email: setEmail, dept: setDept, grade: setGrade };
+    setters[field]?.(value);
   };
 
   return (
@@ -164,12 +118,8 @@ export default function AdminStudentManagement() {
         className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
       >
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900">
-            학생 관리
-          </h1>
-          <p className="text-sm text-zinc-400 mt-1">
-            전체 학생을 조회, 추가, 수정, 삭제할 수 있습니다
-          </p>
+          <h1 className="text-3xl font-bold text-zinc-900">학생 관리</h1>
+          <p className="text-sm text-zinc-400 mt-1">전체 학생을 조회, 추가, 수정, 삭제할 수 있습니다</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
@@ -180,79 +130,24 @@ export default function AdminStudentManagement() {
           </button>
           <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
             <DialogTrigger asChild>
-              <button className="bg-[#4566A8] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#3A5A99] transition-colors flex items-center gap-2">
+              <button className="bg-primary text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-primary-hover transition-colors flex items-center gap-2">
                 <Plus className="w-4 h-4" strokeWidth={1.5} /> 학생 추가
               </button>
             </DialogTrigger>
             <DialogContent className="rounded-2xl border border-zinc-200 shadow-xl p-0 w-[calc(100%-2rem)] sm:max-w-md">
               <div className="px-6 py-4 border-b border-zinc-100 bg-white rounded-t-2xl">
-                <DialogTitle className="text-lg font-semibold text-zinc-900">
-                  새 학생 추가
-                </DialogTitle>
-                <DialogDescription className="text-sm text-zinc-400 mt-1">
-                  학생 정보를 입력하세요
-                </DialogDescription>
+                <DialogTitle className="text-lg font-semibold text-zinc-900">새 학생 추가</DialogTitle>
+                <DialogDescription className="text-sm text-zinc-400 mt-1">학생 정보를 입력하세요</DialogDescription>
               </div>
               <div className="p-6 space-y-4">
-                <div className="space-y-1.5">
-                  <Label className="text-sm font-medium text-zinc-700">
-                    학번
-                  </Label>
-                  <input
-                    value={studentId}
-                    onChange={(e) => setStudentId(e.target.value)}
-                    placeholder="20240101"
-                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label className="text-sm font-medium text-zinc-700">
-                    이름
-                  </Label>
-                  <input
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="홍길동"
-                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label className="text-sm font-medium text-zinc-700">
-                    이메일
-                  </Label>
-                  <input
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="hong@university.ac.kr"
-                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label className="text-sm font-medium text-zinc-700">
-                    학과
-                  </Label>
-                  <input
-                    value={dept}
-                    onChange={(e) => setDept(e.target.value)}
-                    placeholder="컴퓨터공학과"
-                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label className="text-sm font-medium text-zinc-700">
-                    학년
-                  </Label>
-                  <input
-                    type="number"
-                    value={grade}
-                    onChange={(e) => setGrade(e.target.value)}
-                    placeholder="3"
-                    className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
-                  />
-                </div>
+                <FormInput label="학번" value={studentId} onChange={(e) => setStudentId(e.target.value)} placeholder="20240101" />
+                <FormInput label="이름" value={name} onChange={(e) => setName(e.target.value)} placeholder="홍길동" />
+                <FormInput label="이메일" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="hong@university.ac.kr" />
+                <FormInput label="학과" value={dept} onChange={(e) => setDept(e.target.value)} placeholder="컴퓨터공학과" />
+                <FormInput label="학년" type="number" value={grade} onChange={(e) => setGrade(e.target.value)} placeholder="3" />
                 <button
                   onClick={handleAdd}
-                  className="w-full bg-[#4566A8] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#3A5A99] transition-colors mt-2"
+                  className="w-full bg-primary text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-primary-hover transition-colors mt-2"
                 >
                   추가하기
                 </button>
@@ -269,18 +164,7 @@ export default function AdminStudentManagement() {
         transition={{ ...spring, delay: 0.05 }}
         className="bg-white rounded-xl border border-zinc-200 p-4"
       >
-        <div className="relative">
-          <Search
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400"
-            strokeWidth={1.5}
-          />
-          <input
-            placeholder="이름, 학번, 이메일, 학과로 검색..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-xl border border-zinc-200 bg-white p-3 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
-          />
-        </div>
+        <SearchInput value={searchQuery} onChange={setSearchQuery} placeholder="이름, 학번, 이메일, 학과로 검색..." />
       </motion.div>
 
       {/* Students Table */}
@@ -299,288 +183,16 @@ export default function AdminStudentManagement() {
             {filteredStudents.length}명
           </span>
         </div>
-        {/* Desktop Table */}
-        <div className="hidden sm:block overflow-x-auto">
-          <table className="w-full text-left min-w-[650px]">
-            <thead>
-              <tr className="border-b border-zinc-100">
-                <th className="text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-3 bg-zinc-50/50">
-                  학번
-                </th>
-                <th className="text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-3 bg-zinc-50/50">
-                  이름
-                </th>
-                <th className="text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-3 bg-zinc-50/50">
-                  이메일
-                </th>
-                <th className="text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-3 bg-zinc-50/50">
-                  학과
-                </th>
-                <th className="text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-3 bg-zinc-50/50 text-center">
-                  학년
-                </th>
-                <th className="text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-3 bg-zinc-50/50 text-right">
-                  관리
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredStudents.map((student, index) => (
-                <motion.tr
-                  key={student.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: index * 0.03 }}
-                  className="border-b border-zinc-50 hover:bg-zinc-50/50 transition-colors"
-                >
-                  <td className="px-6 py-4 text-sm text-zinc-600 font-mono">
-                    {student.studentId}
-                  </td>
-                  <td className="px-6 py-4 text-sm font-medium text-zinc-900">
-                    {student.name}
-                  </td>
-                  <td className="px-6 py-4 text-sm text-zinc-600">
-                    {student.email}
-                  </td>
-                  <td className="px-6 py-4 text-sm text-zinc-600">
-                    {student.dept}
-                  </td>
-                  <td className="px-6 py-4 text-sm text-center">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#4566A8]/10 text-[#2B4170]">
-                      {student.grade}학년
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 text-sm">
-                    <div className="flex justify-end gap-1.5">
-                      <Dialog
-                        open={editingStudent?.id === student.id}
-                        onOpenChange={(open) =>
-                          !open && setEditingStudent(null)
-                        }
-                      >
-                        <DialogTrigger asChild>
-                          <button
-                            onClick={() => handleEdit(student)}
-                            className="w-8 h-8 rounded-lg flex items-center justify-center bg-zinc-50 text-zinc-500 hover:bg-zinc-100 transition-colors"
-                          >
-                            <Edit className="w-4 h-4" strokeWidth={1.5} />
-                          </button>
-                        </DialogTrigger>
-                        <DialogContent className="rounded-2xl border border-zinc-200 shadow-xl p-0 w-[calc(100%-2rem)] sm:max-w-md">
-                          <div className="px-6 py-4 border-b border-zinc-100 bg-white rounded-t-2xl">
-                            <DialogTitle className="text-lg font-semibold text-zinc-900">
-                              학생 정보 수정
-                            </DialogTitle>
-                          </div>
-                          <div className="p-6 space-y-4">
-                            <div className="space-y-1.5">
-                              <Label className="text-sm font-medium text-zinc-700">
-                                학번
-                              </Label>
-                              <input
-                                value={studentId}
-                                onChange={(e) => setStudentId(e.target.value)}
-                                disabled
-                                className="w-full rounded-xl border border-zinc-200 bg-zinc-50 p-3 text-sm cursor-not-allowed opacity-60"
-                              />
-                            </div>
-                            <div className="space-y-1.5">
-                              <Label className="text-sm font-medium text-zinc-700">
-                                이름
-                              </Label>
-                              <input
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
-                                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
-                              />
-                            </div>
-                            <div className="space-y-1.5">
-                              <Label className="text-sm font-medium text-zinc-700">
-                                이메일
-                              </Label>
-                              <input
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
-                              />
-                            </div>
-                            <div className="space-y-1.5">
-                              <Label className="text-sm font-medium text-zinc-700">
-                                학과
-                              </Label>
-                              <input
-                                value={dept}
-                                onChange={(e) => setDept(e.target.value)}
-                                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
-                              />
-                            </div>
-                            <div className="space-y-1.5">
-                              <Label className="text-sm font-medium text-zinc-700">
-                                학년
-                              </Label>
-                              <input
-                                type="number"
-                                value={grade}
-                                onChange={(e) => setGrade(e.target.value)}
-                                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
-                              />
-                            </div>
-                            <button
-                              onClick={handleUpdate}
-                              className="w-full bg-[#4566A8] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#3A5A99] transition-colors mt-2"
-                            >
-                              수정하기
-                            </button>
-                          </div>
-                        </DialogContent>
-                      </Dialog>
-                      <button
-                        onClick={() => handleDelete(student.id)}
-                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-rose-50 text-rose-600 hover:bg-rose-100 transition-colors"
-                      >
-                        <Trash2 className="w-4 h-4" strokeWidth={1.5} />
-                      </button>
-                    </div>
-                  </td>
-                </motion.tr>
-              ))}
-              {filteredStudents.length === 0 && (
-                <tr>
-                  <td
-                    colSpan={6}
-                    className="px-6 py-16 text-center text-sm text-zinc-400"
-                  >
-                    검색 결과가 없습니다
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Mobile Card View */}
-        <div className="sm:hidden p-4 space-y-3">
-          {filteredStudents.map((student, index) => (
-            <motion.div
-              key={student.id}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: index * 0.03 }}
-              className="rounded-xl border border-zinc-200 p-4 space-y-2.5"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-zinc-900">
-                    {student.name}
-                  </p>
-                  <p className="text-xs text-zinc-400 font-mono mt-0.5">
-                    {student.studentId}
-                  </p>
-                </div>
-                <div className="flex gap-1.5 shrink-0">
-                  <Dialog
-                    open={editingStudent?.id === student.id}
-                    onOpenChange={(open) => !open && setEditingStudent(null)}
-                  >
-                    <DialogTrigger asChild>
-                      <button
-                        onClick={() => handleEdit(student)}
-                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-zinc-50 text-zinc-500 hover:bg-zinc-100 transition-colors"
-                      >
-                        <Edit className="w-4 h-4" strokeWidth={1.5} />
-                      </button>
-                    </DialogTrigger>
-                    <DialogContent className="rounded-2xl border border-zinc-200 shadow-xl p-0 w-[calc(100%-2rem)] sm:max-w-md">
-                      <div className="px-6 py-4 border-b border-zinc-100 bg-white rounded-t-2xl">
-                        <DialogTitle className="text-lg font-semibold text-zinc-900">
-                          학생 정보 수정
-                        </DialogTitle>
-                      </div>
-                      <div className="p-6 space-y-4">
-                        <div className="space-y-1.5">
-                          <Label className="text-sm font-medium text-zinc-700">
-                            학번
-                          </Label>
-                          <input
-                            value={studentId}
-                            onChange={(e) => setStudentId(e.target.value)}
-                            disabled
-                            className="w-full rounded-xl border border-zinc-200 bg-zinc-50 p-3 text-sm cursor-not-allowed opacity-60"
-                          />
-                        </div>
-                        <div className="space-y-1.5">
-                          <Label className="text-sm font-medium text-zinc-700">
-                            이름
-                          </Label>
-                          <input
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                            className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
-                          />
-                        </div>
-                        <div className="space-y-1.5">
-                          <Label className="text-sm font-medium text-zinc-700">
-                            이메일
-                          </Label>
-                          <input
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
-                          />
-                        </div>
-                        <div className="space-y-1.5">
-                          <Label className="text-sm font-medium text-zinc-700">
-                            학과
-                          </Label>
-                          <input
-                            value={dept}
-                            onChange={(e) => setDept(e.target.value)}
-                            className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
-                          />
-                        </div>
-                        <div className="space-y-1.5">
-                          <Label className="text-sm font-medium text-zinc-700">
-                            학년
-                          </Label>
-                          <input
-                            type="number"
-                            value={grade}
-                            onChange={(e) => setGrade(e.target.value)}
-                            className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] transition-all"
-                          />
-                        </div>
-                        <button
-                          onClick={handleUpdate}
-                          className="w-full bg-[#4566A8] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#3A5A99] transition-colors mt-2"
-                        >
-                          수정하기
-                        </button>
-                      </div>
-                    </DialogContent>
-                  </Dialog>
-                  <button
-                    onClick={() => handleDelete(student.id)}
-                    className="w-8 h-8 rounded-lg flex items-center justify-center bg-rose-50 text-rose-600 hover:bg-rose-100 transition-colors"
-                  >
-                    <Trash2 className="w-4 h-4" strokeWidth={1.5} />
-                  </button>
-                </div>
-              </div>
-              <p className="text-xs text-zinc-500 truncate">{student.email}</p>
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-zinc-500">{student.dept}</span>
-                <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-medium bg-[#4566A8]/10 text-[#2B4170]">
-                  {student.grade}학년
-                </span>
-              </div>
-            </motion.div>
-          ))}
-          {filteredStudents.length === 0 && (
-            <p className="py-12 text-center text-sm text-zinc-400">
-              검색 결과가 없습니다
-            </p>
-          )}
-        </div>
+        <AdminStudentTable
+          students={filteredStudents}
+          editingStudent={editingStudent}
+          form={{ studentId, name, email, dept, grade }}
+          onEdit={handleEdit}
+          onCancelEdit={() => setEditingStudent(null)}
+          onUpdate={handleUpdate}
+          onDelete={handleDelete}
+          onFormChange={handleFormChange}
+        />
       </motion.div>
     </div>
   );

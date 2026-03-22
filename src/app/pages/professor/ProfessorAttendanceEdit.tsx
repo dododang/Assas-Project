@@ -54,7 +54,7 @@ export default function ProfessorAttendanceEdit() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "출석":
-        return "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#4566A8]/10 text-[#2B4170]";
+        return "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-primary/10 text-primary-dark";
       case "지각":
         return "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 text-amber-700";
       case "결석":
@@ -88,11 +88,11 @@ export default function ProfessorAttendanceEdit() {
         <div className="p-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-zinc-500">강의 선택</label>
+              <label className="text-xs font-medium text-zinc-700">강의 선택</label>
               <select
                 value={selectedCourse}
                 onChange={(e) => setSelectedCourse(e.target.value)}
-                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] appearance-none"
+                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary appearance-none"
               >
                 {courses.map((course) => (
                   <option key={course.id} value={course.name}>
@@ -103,24 +103,24 @@ export default function ProfessorAttendanceEdit() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-zinc-500">날짜</label>
+              <label className="text-xs font-medium text-zinc-700">날짜</label>
               <input
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8]"
+                className="w-full rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-zinc-500">학생 검색</label>
+              <label className="text-xs font-medium text-zinc-700">학생 검색</label>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" strokeWidth={1.5} />
                 <input
                   placeholder="이름 또는 학번"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 bg-white p-3 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8]"
+                  className="w-full rounded-xl border border-zinc-200 bg-white p-3 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                 />
               </div>
             </div>
@@ -129,13 +129,13 @@ export default function ProfessorAttendanceEdit() {
       </div>
 
       {/* Info Notice */}
-      <div className="bg-[#4566A8]/10 rounded-xl border border-[#4566A8]/30 p-5">
-        <h2 className="text-sm font-semibold text-[#2B4170] mb-3">출결 수정 안내</h2>
-        <div className="space-y-1.5 text-sm text-[#2B4170]">
-          <p className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#4566A8] rounded-full" /> 출결 수정은 강의 종료 후에만 가능합니다.</p>
-          <p className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#4566A8] rounded-full" /> 체류율은 강의 중 얼굴 인식으로 측정된 실제 출석 시간 비율입니다.</p>
-          <p className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#4566A8] rounded-full" /> 일반적으로 80% 이상은 출석, 60~80%는 지각, 60% 미만은 결석으로 자동 처리됩니다.</p>
-          <p className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#4566A8] rounded-full" /> 변경사항은 반드시 <strong>저장</strong> 버튼을 눌러야 적용됩니다.</p>
+      <div className="bg-primary/10 rounded-xl border border-primary/30 p-5">
+        <h2 className="text-sm font-semibold text-primary-dark mb-3">출결 수정 안내</h2>
+        <div className="space-y-1.5 text-sm text-primary-dark">
+          <p className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-primary rounded-full" /> 출결 수정은 강의 종료 후에만 가능합니다.</p>
+          <p className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-primary rounded-full" /> 체류율은 강의 중 얼굴 인식으로 측정된 실제 출석 시간 비율입니다.</p>
+          <p className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-primary rounded-full" /> 일반적으로 80% 이상은 출석, 60~80%는 지각, 60% 미만은 결석으로 자동 처리됩니다.</p>
+          <p className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-primary rounded-full" /> 변경사항은 반드시 <strong>저장</strong> 버튼을 눌러야 적용됩니다.</p>
         </div>
       </div>
 
@@ -151,7 +151,7 @@ export default function ProfessorAttendanceEdit() {
               animate={{ opacity: 1, scale: 1 }}
               transition={spring}
               onClick={saveChanges}
-              className="bg-[#4566A8] text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-[#3A5A99] flex items-center gap-2 transition-colors"
+              className="bg-primary text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-primary-hover flex items-center gap-2 transition-colors"
             >
               <Save className="w-4 h-4" strokeWidth={1.5} /> 변경사항 저장
             </motion.button>
@@ -163,12 +163,12 @@ export default function ProfessorAttendanceEdit() {
           <table className="w-full text-left min-w-[700px]">
             <thead>
               <tr className="border-b border-zinc-100">
-                <th className="text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-3">학번</th>
-                <th className="text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-3">이름</th>
-                <th className="text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-3">날짜</th>
-                <th className="text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-3 min-w-[200px]">체류율</th>
-                <th className="text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-3 text-center">상태</th>
-                <th className="text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-3">수정</th>
+                <th className="text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-3">학번</th>
+                <th className="text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-3">이름</th>
+                <th className="text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-3">날짜</th>
+                <th className="text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-3 min-w-[200px]">체류율</th>
+                <th className="text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-3 text-center">상태</th>
+                <th className="text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-3">수정</th>
               </tr>
             </thead>
             <tbody>
@@ -182,7 +182,7 @@ export default function ProfessorAttendanceEdit() {
                       <div className="flex-1 h-2 bg-zinc-100 rounded-full overflow-hidden">
                         <div
                           className={`h-full rounded-full ${
-                            student.attendanceRate >= 80 ? "bg-[#4566A8]" :
+                            student.attendanceRate >= 80 ? "bg-primary" :
                             student.attendanceRate >= 60 ? "bg-amber-500" : "bg-rose-500"
                           }`}
                           style={{ width: `${student.attendanceRate}%` }}
@@ -200,7 +200,7 @@ export default function ProfessorAttendanceEdit() {
                     <select
                       value={student.status}
                       onChange={(e) => updateAttendance(student.id, e.target.value)}
-                      className="rounded-xl border border-zinc-200 bg-white p-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] cursor-pointer"
+                      className="rounded-xl border border-zinc-200 bg-white p-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary cursor-pointer"
                     >
                       <option value="출석">출석</option>
                       <option value="지각">지각</option>
@@ -236,7 +236,7 @@ export default function ProfessorAttendanceEdit() {
                 <div className="flex-1 h-2 bg-zinc-100 rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full ${
-                      student.attendanceRate >= 80 ? "bg-[#4566A8]" :
+                      student.attendanceRate >= 80 ? "bg-primary" :
                       student.attendanceRate >= 60 ? "bg-amber-500" : "bg-rose-500"
                     }`}
                     style={{ width: `${student.attendanceRate}%` }}
@@ -247,7 +247,7 @@ export default function ProfessorAttendanceEdit() {
               <select
                 value={student.status}
                 onChange={(e) => updateAttendance(student.id, e.target.value)}
-                className="w-full rounded-xl border border-zinc-200 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4566A8]/30 focus:border-[#4566A8] cursor-pointer"
+                className="w-full rounded-xl border border-zinc-200 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary cursor-pointer"
               >
                 <option value="출석">출석</option>
                 <option value="지각">지각</option>

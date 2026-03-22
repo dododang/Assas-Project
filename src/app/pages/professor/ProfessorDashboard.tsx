@@ -7,6 +7,7 @@ import ProfessorAbsenceManagement from "./ProfessorAbsenceManagement";
 import ProfessorMonitoring from "./ProfessorMonitoring";
 import ProfessorExport from "./ProfessorExport";
 import ProfessorCourses from "./ProfessorCourses";
+import ProfessorProfile from "./ProfessorProfile";
 import NotificationsPage from "../shared/NotificationsPage";
 import TopNav from "../../components/layout/TopNav";
 import Footer from "../../components/layout/Footer";
@@ -19,6 +20,7 @@ const navItems = [
   { name: "공결 관리", href: "/professor/absence-management" },
   { name: "출결 조회", href: "/professor/monitoring" },
   { name: "엑셀 내보내기", href: "/professor/export" },
+  { name: "마이페이지", href: "/professor/profile" },
 ];
 
 export default function ProfessorDashboard() {
@@ -29,7 +31,7 @@ export default function ProfessorDashboard() {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-[100dvh] bg-white">
+    <div className="flex flex-col min-h-[100dvh] bg-white dark:bg-[#09090b]">
       <TopNav
         role="professor"
         navItems={navItems}
@@ -46,6 +48,7 @@ export default function ProfessorDashboard() {
             <Route path="monitoring" element={<ProfessorMonitoring />} />
             <Route path="export" element={<ProfessorExport />} />
             <Route path="courses" element={<ProfessorCourses />} />
+            <Route path="profile" element={<ProfessorProfile />} />
             <Route path="notifications" element={<NotificationsPage role="professor" />} />
           </Routes>
         </div>
